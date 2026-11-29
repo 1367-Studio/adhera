@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { createPortal } from "react-dom"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
@@ -221,7 +222,10 @@ export function OnboardingChecklistPanel() {
     )
   }
 
-  return (
+  // Rendu directement dans <body> : le <main> du tableau de bord garde un transform et un filter
+  // après son animation d'apparition (animate-in fade-in), ce qui fait de lui la référence d'un
+  // élément `fixed` — le panneau défilait alors avec la page au lieu de rester en bas de l'écran.
+  return createPortal(
     <div className="fixed inset-x-4 bottom-4 z-40 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-80">
       {isCollapsed ? (
         <button
@@ -268,6 +272,7 @@ export function OnboardingChecklistPanel() {
           </div>
         </section>
       )}
-    </div>
+    </div>,
+    document.body,
   )
 }
