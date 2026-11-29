@@ -10,6 +10,12 @@ import { tacheDueDateLocal } from "@/lib/tache-status"
 import type { Locale } from "@/i18n/locales"
 
 type TodayTache = { id: string; titre: string; status: "A_FAIRE" | "EN_COURS" | "TERMINEE" }
+// Président / Admin (FORM-128) : la section "Aujourd'hui" couvre toute l'association, donc
+// chaque ligne indique qui en est chargé — firstAssignee null = tâche non attribuée.
+type TodayTacheWithAssignee = TodayTache & {
+  firstAssignee:       { firstName: string; lastName: string } | null
+  otherAssigneesCount: number
+}
 // "Prochaines échéances" peut inclure des tâches sans échéance pour compléter ses 3 lignes
 // (voir /api/dashboard) — dueDate y est donc nullable, contrairement aux tâches "En retard"
 // (toujours datées par construction : isTacheOverdue exclut dueDate null).
@@ -21,7 +27,10 @@ interface Props {
   todayCount: number
   // Capped to 3 server-side (see /api/dashboard) — todayCount is the field that carries the
   // real total, used for the "Voir les X tâches du jour" overflow link below.
-  todayTasks: TodayTache[]
+  todayTasks: TodayTacheWithAssignee[]
+  // true pour Président et Admin : todayTasks/todayCount couvrent toute l'association et
+  // chaque ligne affiche le nom de la personne assignée (voir /api/dashboard).
+  showsAssociationToday: boolean
   // "Prochaines échéances" (FORM-128) — already capped to 3 and sorted by nearest due date
   // server-side (buildTacheWhere dueFilter "fromTomorrow"), no overflow link per the ticket:
   // "Voir mes tâches" below is the only way to reach the rest.
@@ -43,7 +52,13 @@ const STATUS_VARIANT = { A_FAIRE: "secondary", EN_COURS: "warning", TERMINEE: "s
 
 const STATUS_LABEL_KEY = { A_FAIRE: "aFaire", EN_COURS: "enCours", TERMINEE: "terminee" } as const
 
-export function MesTachesCard({ openCount, todayCount, todayTasks, upcomingTasks, overdueCount, overdueTasks, membreId, isLoading }: Props) {
+// "Marie D." — prénom + initiale du nom, assez court pour tenir à côté du badge de statut.
+function shortMembreName(membre: { firstName: string; lastName: string }) {
+  const lastNameInitial = membre.lastName.trim().charAt(0)
+  return lastNameInitial ? `${membre.firstName} ${lastNameInitial.toUpperCase()}.` : membre.firstName
+}
+
+export function MesTachesCard({ openCount, todayCount, todayTasks, showsAssociationToday, upcomingTasks, overdueCount, overdueTasks, membreId, isLoading }: Props) {
   const t = useTranslations("dashboard.mesTaches")
   const tTaches = useTranslations("taches")
   const dateFnsLocale = getDateFnsLocale(useLocale() as Locale)
@@ -107,14 +122,23 @@ export function MesTachesCard({ openCount, todayCount, todayTasks, upcomingTasks
                   className="flex items-center justify-between group -mx-1 px-1.5 py-0.5 rounded hover:bg-accent transition-colors"
                 >
                   <span className="text-sm font-medium truncate group-hover:text-primary transition-colors">{tache.titre}</span>
-                  <Badge variant={STATUS_VARIANT[tache.status]} className="shrink-0 ml-2">
-                    {tTaches(`status.${STATUS_LABEL_KEY[tache.status]}`)}
-                  </Badge>
+                  <span className="flex items-center gap-2 shrink-0 ml-2">
+                    {showsAssociationToday && (
+                      <span className="text-xs text-muted-foreground">
+                        {tache.firstAssignee
+                          ? `${shortMembreName(tache.firstAssignee)}${tache.otherAssigneesCount > 0 ? ` +${tache.otherAssigneesCount}` : ""}`
+                          : tTaches("detailSheet.nonAttribuee")}
+                      </span>
+                    )}
+                    <Badge variant={STATUS_VARIANT[tache.status]}>
+                      {tTaches(`status.${STATUS_LABEL_KEY[tache.status]}`)}
+                    </Badge>
+                  </span>
                 </Link>
               ))}
               {todayCount > todayTasks.length && (
                 <Link
-                  href={`/dashboard/taches?membre=${membreId}&dueFilter=today`}
+                  href={showsAssociationToday ? "/dashboard/taches?dueFilter=today" : `/dashboard/taches?membre=${membreId}&dueFilter=today`}
                   className="block text-xs text-muted-foreground hover:underline pt-1"
                 >
                   {t("seeMoreToday", { count: todayCount })}
