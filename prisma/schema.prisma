@@ -672,6 +672,10 @@ model Association {
   // Customer Portal or an admin's own action. Drives the FORM-132 churn-feedback sweep's
   // "cancelled N days ago" window; cleared as soon as the association leaves CANCELLED.
   subscriptionCancelledAt               DateTime?
+  // Set when a Président or Admin clicks "Masquer" on the dashboard onboarding checklist —
+  // hides it for the whole association, not just that user. The checklist also hides on its
+  // own once every step is done, without touching this field (see src/lib/onboarding-checklist.ts).
+  onboardingChecklistDismissedAt        DateTime?
   suspendedAt                           DateTime?
   cancelAtPeriodEnd                     Boolean             @default(false)
   currentPeriodEndsAt                   DateTime?

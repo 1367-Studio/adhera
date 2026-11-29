@@ -27,6 +27,7 @@ import { FinancesOverviewCard } from "@/components/dashboard/widgets/finances-ov
 import { ActiviteRecenteCard } from "@/components/dashboard/widgets/activite-recente-card"
 import { LoanedMaterialCard } from "@/components/dashboard/widgets/loaned-material-card"
 import { MesTachesCard } from "@/components/dashboard/widgets/mes-taches-card"
+import { OnboardingChecklistPanel } from "@/components/dashboard/onboarding-checklist"
 import { setDashboardLayout, resetDashboardLayout } from "@/lib/dashboard/actions"
 import {
   defaultDashboardLayout, isDashboardWidgetVisible,
@@ -380,6 +381,8 @@ export function TableauDeBord({ initialLayout }: Props) {
           ) : null}
         </DragOverlay>
       </DndContext>
+
+      <OnboardingChecklistPanel />
     </div>
   )
 }
