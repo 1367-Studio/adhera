@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { apiError } from "@/lib/api-error"
 import type { SitePuckData } from "@/lib/site-puck/site-puck-data"
+import { useLegalDocumentsReminder } from "@/hooks/use-legal-documents-reminder"
 
 // FORM-7 website builder draft (Association.siteDraft) — see /api/site-draft. Publishing copies
 // it to the version visitors see once the association switches its site to the new builder
@@ -59,6 +60,7 @@ export function useSaveSiteDraft() {
 // to the new builder (see the route) — visitors see this version right away, no separate step.
 export function usePublishSiteDraft() {
   const queryClient = useQueryClient()
+  const remindLegalDocuments = useLegalDocumentsReminder()
   return useMutation<{ ok: true; publishedAt: string; siteBuilder: SiteBuilder }, Error, SitePuckData>({
     mutationFn: async siteDraft => {
       const response = await fetch("/api/site-draft/publish", {
@@ -82,6 +84,7 @@ export function usePublishSiteDraft() {
           : previousResponse)
       queryClient.invalidateQueries({ queryKey: ["site-config"] })
       queryClient.invalidateQueries({ queryKey: ["site-sections"] })
+      void remindLegalDocuments()
     },
   })
 }

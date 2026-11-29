@@ -244,7 +244,9 @@ export function MembresView() {
   const [advanced,      setAdvanced]      = useState<AdvancedFilters>(EMPTY_ADVANCED)
   const [advancedDraft, setAdvancedDraft] = useState<AdvancedFilters>(EMPTY_ADVANCED)
   const [filtersOpen,   setFiltersOpen]   = useState(false)
-  const [createOpen, setCreateOpen]       = useState(false)
+  // ?nouveau=1 — lien « Ajouter un membre » du panneau « Premiers pas » : ouvre directement
+  // le formulaire de création existant.
+  const [createOpen, setCreateOpen]       = useState(() => searchParams.get("nouveau") === "1")
   const [editTarget, setEditTarget]       = useState<Membre | null>(null)
   const [deleteTarget, setDeleteTarget]   = useState<Membre | null>(null)
   const [emailOpen, setEmailOpen]         = useState(false)
