@@ -15,6 +15,7 @@ import { bookAddonDonationIncome } from "@/lib/dons/book-income"
 import { pusherServer } from "@/lib/pusher-server"
 import { writeActivityLog } from "@/lib/activity-log"
 import { resolveEmailBranding, memberLimitForPlan } from "@/lib/plan-limits"
+import { endFullAccessTrial } from "@/lib/full-access-trial"
 import { planFromTier, planLabel } from "@/lib/plan-tier"
 import { recordCotisationPayment, sendCotisationPaymentConfirmation, CotisationOverpaymentError, removeRefundedCotisationPaymentsByReference } from "@/lib/cotisation-payments"
 import { deriveCotisationStatus } from "@/lib/cotisation-status"
@@ -1367,6 +1368,10 @@ export async function POST(req: Request) {
         },
       })
 
+      // L'essai est fini (payé, résilié ou suspendu) : on referme l'essai "tout inclus".
+      // Sans effet pour une association qui n'en a pas eu (src/lib/full-access-trial.ts).
+      if (newStatus !== "TRIAL") await endFullAccessTrial(assoc.id)
+
       if (trialExpired) {
         await handleTrialExpired({ associationId: assoc.id, associationName: assoc.name, stripeSubscriptionId: sub.id, stripeEventId: event.id })
       }
@@ -1468,6 +1473,7 @@ export async function POST(req: Request) {
           ...(trialExpired ? { trialExpiredAt: new Date() } : { subscriptionCancelledAt: new Date() }),
         },
       })
+      await endFullAccessTrial(assoc.id)
       if (trialExpired) {
         await handleTrialExpired({ associationId: assoc.id, associationName: assoc.name, stripeSubscriptionId: sub.id, stripeEventId: event.id })
       }

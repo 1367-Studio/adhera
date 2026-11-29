@@ -660,6 +660,13 @@ model Association {
   // /api/billing/upgrade-from-offer) or has no pending deadline.
   subscriptionGracePeriodEndsAt         DateTime?
   trialEndsAt                           DateTime?
+  // Essai "tout inclus" : une association créée par l'inscription standard (essai sans carte)
+  // reçoit tous les modules et la personnalisation dès sa création, stockés directement dans
+  // `modules` et `customBrandingEnabled` (voir src/lib/full-access-trial.ts). Ce champ marque
+  // ces associations et garde la date de fin de cette ouverture : quand l'essai se termine
+  // (webhook Stripe ou cron full-access-trial-sweep), modules et personnalisation reviennent
+  // aux valeurs par défaut d'une nouvelle association et ce champ repasse à null.
+  fullAccessTrialEndsAt                 DateTime?
   // Stamped by the Stripe webhook when a card-free trial (see /api/register) reached its
   // end with still no payment method on file and Stripe cancelled the subscription — as
   // opposed to an admin resigning. Drives the "Essai terminé" wording on the standby and
