@@ -5,6 +5,10 @@ import { withAdminAuth } from "@/lib/api-wrapper"
 import { hasAccess } from "@/lib/permissions"
 import { buildTacheWhere } from "@/lib/tache-query"
 
+// Rôles dont la section "Aujourd'hui" de la carte "Mes tâches" couvre toute l'association
+// (FORM-128) — tous les autres ne voient que leurs propres tâches du jour.
+const TODAY_FOR_WHOLE_ASSOCIATION_ROLES: readonly string[] = ["PRESIDENT", "ADMIN"]
+
 // Shared by the pending and paid halves of the dons card so both sides carry identical
 // fields — the card renders one list out of the two and can't branch on their shape.
 const DON_CARD_SELECT = {
@@ -204,14 +208,28 @@ export const GET = withAdminAuth(async (req, ctx) => {
       ? prisma.membre.findFirst({ where: { userId: ctx.userId, associationId, deletedAt: null }, select: { id: true } })
           .then(async membre => {
             if (!membre) return null
-            const todayWhere    = buildTacheWhere(associationId, { membreId: membre.id, dueFilter: "today" })
+            // Président et Admin (FORM-128) : la section
+            // "Aujourd'hui" liste les tâches du jour de toute l'association, pas seulement les
+            // leurs — todayCount compte alors aussi tout le monde, et chaque ligne porte le nom
+            // de la première personne assignée. "En retard", "Prochaines échéances" et
+            // openCount restent personnels pour tous les rôles.
+            const showsAssociationToday = TODAY_FOR_WHOLE_ASSOCIATION_ROLES.includes(ctx.role)
+            const todayWhere    = buildTacheWhere(associationId, { membreId: showsAssociationToday ? undefined : membre.id, dueFilter: "today" })
             const upcomingWhere = buildTacheWhere(associationId, { membreId: membre.id, dueFilter: "fromTomorrow" })
             const overdueWhere  = buildTacheWhere(associationId, { membreId: membre.id, status: "EN_RETARD" })
             const noDueDateWhere = buildTacheWhere(associationId, { membreId: membre.id, dueFilter: "noDueDate" })
             const [openCount, todayCount, todayTasks, upcomingDatedTasks, overdueCount, overdueTasks, noDueDateTasks] = await Promise.all([
               prisma.tache.count({ where: { associationId, status: { not: "TERMINEE" }, assignees: { some: { membreId: membre.id } } } }),
               prisma.tache.count({ where: todayWhere }),
-              prisma.tache.findMany({ where: todayWhere, orderBy: { createdAt: "asc" }, take: 3, select: { id: true, titre: true, status: true } }),
+              prisma.tache.findMany({
+                where:   todayWhere,
+                orderBy: { createdAt: "asc" },
+                take:    3,
+                select:  {
+                  id: true, titre: true, status: true,
+                  assignees: { orderBy: { createdAt: "asc" }, select: { membre: { select: { firstName: true, lastName: true } } } },
+                },
+              }),
               prisma.tache.findMany({ where: upcomingWhere, orderBy: { dueDate: "asc" }, take: 3, select: { id: true, titre: true, status: true, dueDate: true } }),
               prisma.tache.count({ where: overdueWhere }),
               prisma.tache.findMany({ where: overdueWhere, orderBy: { dueDate: "asc" }, take: 3, select: { id: true, titre: true, status: true, dueDate: true } }),
@@ -220,7 +238,17 @@ export const GET = withAdminAuth(async (req, ctx) => {
             // Les tâches datées remplissent la section en premier (triées par échéance) ; le
             // reste sans date ne vient que boucher les places restantes, jusqu'à 3 au total.
             const upcomingTasks = [...upcomingDatedTasks, ...noDueDateTasks].slice(0, 3)
-            return { openCount, todayCount, todayTasks, upcomingTasks, overdueCount, overdueTasks, membreId: membre.id }
+            // Vue association : seule la première personne assignée est envoyée, plus le nombre
+            // des autres — la carte affiche "Marie D. +1", jamais la liste complète.
+            const todayTasksWithAssignee = todayTasks.map(({ assignees, ...tache }) => ({
+              ...tache,
+              firstAssignee:       showsAssociationToday ? assignees[0]?.membre ?? null : null,
+              otherAssigneesCount: showsAssociationToday ? Math.max(assignees.length - 1, 0) : 0,
+            }))
+            return {
+              openCount, todayCount, todayTasks: todayTasksWithAssignee, showsAssociationToday,
+              upcomingTasks, overdueCount, overdueTasks, membreId: membre.id,
+            }
           })
       : Promise.resolve(null),
   ])
