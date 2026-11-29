@@ -975,40 +975,6 @@
       "empty": "Žiadne upozornenie"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Nová funkcia dostupná!",
-    "greeting": "Dobrý deň,",
-    "body": "Vytvorte si daňové obdobie už teraz, aby ste mali istotu, že vaše finančné údaje budú správne sledované. Pozrite si náš sprievodca, ktorý vám pomôže ho nastaviť:",
-    "guideLinkLabel": "Pozrite si návod na použitie",
-    "guideUrl": "",
-    "supportHint": "V prípade ťažkostí je náš tím k dispozícii prostredníctvom podporných správ, ktoré sú dostupné v záložke Komunikácia → Podpora.",
-    "thanks": "Ďakujem,",
-    "teamSignature": "Podporný tím",
-    "helpCta": "Potrebujete pomoc?",
-    "cta": "Konfigurovať teraz",
-    "later": "Neskôr",
-    "viewFullFaq": "Zobraziť kompletné FAQ",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Čo je to fiškálny rok?",
-          "answer": "Finančné obdobie (zvyčajne jeden rok), ktoré agreguje vaše príjmy, výdavky a bankové transakcie na účely účtovníctva."
-        },
-        {
-          "question": "Ako si vytvorím svoj prvý fiškálny rok?",
-          "answer": "Vyberte si vlastné dátumy začiatku a ukončenia. Táto voľba je trvalá a určuje daňový kalendár vašej asociácie na všetky nasledujúce roky."
-        },
-        {
-          "question": "Čo sa stane, keď uzavriem fiškálny rok?",
-          "answer": "Existujúce záznamy (príjmy, výdavky a bankové transakcie), ktoré sú datované v danom fiškálnom roku, ale ešte nie sú prepojené s fiškálnym rokom, sú s ním automaticky prepojené."
-        },
-        {
-          "question": "Čo sa stane, keď vymažem fiškálny rok?",
-          "answer": "Vymazanie fiškálneho roka nevymaže záznamy, ktoré sú k nemu pripojené. Tieto záznamy sa jednoducho vrátia na \"Nepriradené\", ako to bolo pred vytvorením fiškálneho roka."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Ďalej",
     "previous": "Predchádzajúce",

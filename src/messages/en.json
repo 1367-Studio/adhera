@@ -976,7 +976,7 @@
       "sections": {
         "start": "Get started with Formwise",
         "optional": "Optional · As needed",
-        "advanced": "Optional ++ · Advanced setup"
+        "advanced": "Optional · Advanced setup"
       },
       "legalReminder": {
         "message": "Remember to add your legal documents (statutes, internal rules…) so people can accept them online.",
@@ -1061,40 +1061,6 @@
       "markAllRead": "Mark all read",
       "markAllReadTooltip": "Marks the notifications shown here as read",
       "empty": "No notifications"
-    }
-  },
-  "fiscalPeriodPopup": {
-    "title": "New feature available!",
-    "greeting": "Hello,",
-    "body": "Create your fiscal period now to ensure accurate tracking of your financial data. Check out our guide to help you set it up:",
-    "guideLinkLabel": "View the user guide",
-    "guideUrl": "",
-    "supportHint": "If you run into any difficulty, our team is available via the support messaging, accessible from the Communication → Support tab.",
-    "thanks": "Thank you,",
-    "teamSignature": "The support team",
-    "helpCta": "Need help?",
-    "cta": "Configure now",
-    "later": "Later",
-    "viewFullFaq": "See the full FAQ",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "What is a fiscal year?",
-          "answer": "A financial period (usually one year) that groups your income, expenses and bank transactions for accounting purposes."
-        },
-        {
-          "question": "How do I create my first fiscal year?",
-          "answer": "Choose your own start and end dates. This choice is permanent and sets your association's fiscal calendar for all future years."
-        },
-        {
-          "question": "What happens when I close a fiscal year?",
-          "answer": "Existing records (income, expenses, and bank transactions) whose dates fall within this fiscal year but which are not yet linked to a fiscal year are automatically attached to it."
-        },
-        {
-          "question": "What happens when I delete a fiscal year?",
-          "answer": "Deleting a fiscal year does not delete the records linked to it. These records simply become “Unassigned” again, as they were before the fiscal year was created."
-        }
-      ]
     }
   },
   "tour": {

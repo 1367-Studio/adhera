@@ -975,40 +975,6 @@
       "empty": "Gan aon fhógra"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Gné nua ar fáil!",
-    "greeting": "Dia duit",
-    "body": "Cruthaigh do thréimhse chánach anois chun a chinntiú go ndéantar do chuid sonraí airgeadais a rianú i gceart. Amharc ar ár dtreoir chun cabhrú leat é a chur ar bun:",
-    "guideLinkLabel": "Féach na treoracha úsáide",
-    "guideUrl": "",
-    "supportHint": "I gcás deacrachta, fanann ár bhfoireann ar fáil duit tríd an teachtaireacht tacaíochta atá inrochtana ón táb Cumarsáid → Tacaíocht.",
-    "thanks": "Go raibh maith agat",
-    "teamSignature": "An fhoireann tacaíochta",
-    "helpCta": "An bhfuil cabhair uait?",
-    "cta": "Cumraigh anois",
-    "later": "Níos déanaí",
-    "viewFullFaq": "Féach ar na Ceisteanna Coitianta iomlána",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Cad is bliain fhioscach ann?",
-          "answer": "Tréimhse airgeadais (bliain amháin de ghnáth) a chomhiomlánaíonn d'ioncam, do chostais agus d'idirbhearta baincéireachta chun críocha cuntasaíochta."
-        },
-        {
-          "question": "Conas is féidir liom mo chéad bhliain fhioscach a chruthú?",
-          "answer": "Roghnaigh do dhátaí tosaigh agus deiridh féin. Tá an rogha seo buan agus sainmhíníonn sé féilire cánach do chumainn do gach bliain ina dhiaidh sin."
-        },
-        {
-          "question": "Cad a tharlaíonn nuair a dhúnann mé bliain fhioscach?",
-          "answer": "Tá taifid atá ann cheana (ioncam, caiteachas agus idirbhearta bainc) atá dátaithe sa bhliain fhioscach sin ach nach bhfuil nasctha fós le bliain fhioscach nasctha go huathoibríoch leis."
-        },
-        {
-          "question": "Cad a tharlaíonn nuair a scriosaim bliain fhioscach?",
-          "answer": "Ní scriosann scriosadh bliana fioscach na taifid atá ceangailte leis. Níl na taifid seo ach ar ais go \"Unassigned,\" mar a bhí siad sular cruthaíodh an bhliain fhioscach."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Ar Aghaidh",
     "previous": "Roimhe Seo",

@@ -975,40 +975,6 @@
       "empty": "Keine Benachrichtigung"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Neue Funktion verfügbar!",
-    "greeting": "Hallo,",
-    "body": "Erstellen Sie jetzt Ihren Steuerzeitraum, um sicherzustellen, dass Ihre Finanzdaten ordnungsgemäß erfasst werden. Sehen Sie sich unseren Leitfaden an, um Ihnen bei der Einrichtung zu helfen:",
-    "guideLinkLabel": "Siehe die Anleitungen zur Verwendung",
-    "guideUrl": "",
-    "supportHint": "Im Falle eines Problems steht Ihnen unser Team über die Support-Nachricht zur Verfügung, die über den Tab Kommunikation → Support zugänglich ist.",
-    "thanks": "Danke,",
-    "teamSignature": "Das Support-Team",
-    "helpCta": "Brauchst du Hilfe?",
-    "cta": "Jetzt konfigurieren",
-    "later": "Später",
-    "viewFullFaq": "Sehen Sie sich die vollständige FAQ an",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Was ist ein Haushaltsjahr?",
-          "answer": "Ein Finanzzeitraum (in der Regel ein Jahr), der Ihre Einnahmen, Ausgaben und Banktransaktionen für Buchhaltungszwecke aggregiert."
-        },
-        {
-          "question": "Wie erstelle ich mein erstes Geschäftsjahr?",
-          "answer": "Wählen Sie Ihre eigenen Start- und Endtermine. Diese Wahl ist dauerhaft und definiert den Steuerkalender Ihrer Vereinigung für alle folgenden Jahre."
-        },
-        {
-          "question": "Was passiert, wenn ich ein Geschäftsjahr abschließe?",
-          "answer": "Bestehende Aufzeichnungen (Einnahmen, Ausgaben und Banktransaktionen), die auf dieses Geschäftsjahr datiert sind, aber noch nicht mit einem Geschäftsjahr verknüpft sind, werden automatisch damit verknüpft."
-        },
-        {
-          "question": "Was passiert, wenn ich ein Geschäftsjahr lösche?",
-          "answer": "Das Löschen eines Geschäftsjahres löscht nicht die damit verbundenen Datensätze. Diese Datensätze werden einfach auf \"Nicht zugewiesen\" zurückgesetzt, wie sie vor der Erstellung des Haushaltsjahres waren."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Als Nächstes",
     "previous": "Früher",

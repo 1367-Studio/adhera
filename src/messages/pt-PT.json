@@ -972,40 +972,6 @@
       "empty": "Nenhuma notificação"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Nova funcionalidade disponível!",
-    "greeting": "Olá,",
-    "body": "Crie agora o seu período fiscal para garantir o bom acompanhamento dos seus dados financeiros. Consulte o nosso guia para o ajudar na configuração:",
-    "guideLinkLabel": "Ver o manual de utilização",
-    "guideUrl": "",
-    "supportHint": "Em caso de dificuldade, a nossa equipa está à disposição através da mensagem de suporte, acessível no separador Comunicação → Suporte.",
-    "thanks": "Obrigado,",
-    "teamSignature": "A equipa de suporte",
-    "helpCta": "Precisa de ajuda?",
-    "cta": "Configurar agora",
-    "later": "Mais tarde",
-    "viewFullFaq": "Veja o FAQ completo",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "O que é um exercício fiscal?",
-          "answer": "Um período financeiro (geralmente um ano) que agrupa as suas receitas, despesas e transações bancárias para fins contabilísticos."
-        },
-        {
-          "question": "Como crio o meu primeiro exercício fiscal?",
-          "answer": "Escolha as suas próprias datas de início e fim. Essa escolha é permanente e define o calendário fiscal da sua associação para todos os anos futuros."
-        },
-        {
-          "question": "O que acontece quando encerro um exercício fiscal?",
-          "answer": "Os registos existentes (receitas, despesas e transações bancárias) cujas datas estejam dentro desse exercício fiscal, mas que ainda não estejam associados a nenhum exercício fiscal, são automaticamente associados a ele."
-        },
-        {
-          "question": "O que acontece quando elimino um exercício fiscal?",
-          "answer": "Eliminar um exercício fiscal não elimina os registos associados a ele. Esses registos voltam simplesmente a ficar “Não atribuídos”, tal como estavam antes da criação do exercício fiscal."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Seguinte",
     "previous": "Anterior",

@@ -57,6 +57,9 @@ export function OnboardingChecklistPanel() {
   // le panneau ne rend rien tant que la checklist n'est pas arrivée de l'API, côté serveur
   // comme côté client — l'état "réduit" n'apparaît donc jamais dans le HTML serveur.
   const [collapsed, setCollapsed] = useState(() => typeof window !== "undefined" && readCollapsedPreference())
+  // « Masquer » avant la fin des 4 étapes de démarrage ne fait pas disparaître le panneau : il
+  // reste réduit à sa barre « Premiers pas » (flèche vers le haut), que l'on peut rouvrir.
+  const [reopenedAfterDismiss, setReopenedAfterDismiss] = useState(false)
   // Les sections facultatives s'ouvrent à la demande pour garder le panneau court ; elles
   // restent accessibles à tout moment, y compris une fois la configuration terminée.
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({ start: true })
@@ -76,8 +79,10 @@ export function OnboardingChecklistPanel() {
 
   const dismissMutation = useMutation({
     mutationFn: () => patchChecklist({ action: "dismiss" }),
-    onSuccess:  () => queryClient.setQueryData<OnboardingChecklist>(QUERY_KEY, previous =>
-      previous ? { ...previous, dismissed: true, sections: [] } : previous),
+    onSuccess:  () => {
+      setReopenedAfterDismiss(false)
+      queryClient.setQueryData<OnboardingChecklist>(QUERY_KEY, previous => previous ? { ...previous, dismissed: true } : previous)
+    },
     onError:    () => toast.error(t("dismissError")),
   })
 
@@ -100,15 +105,23 @@ export function OnboardingChecklistPanel() {
     onError: () => toast.error(t("confirmError")),
   })
 
-  if (!canSeeChecklist || !checklist || checklist.dismissed || checklist.sections.length === 0) return null
+  if (!canSeeChecklist || !checklist || checklist.sections.length === 0) return null
 
   const startComplete   = checklist.startDone === checklist.startTotal
+  // Masqué ET les 4 étapes faites : plus rien à rappeler, le panneau disparaît vraiment.
+  if (checklist.dismissed && startComplete) return null
+  const dismissedButIncomplete = checklist.dismissed && !startComplete
+  const isCollapsed = dismissedButIncomplete ? !reopenedAfterDismiss : collapsed
   const progressPercent = checklist.startTotal > 0 ? Math.round((checklist.startDone / checklist.startTotal) * 100) : 100
   const progressLabel   = startComplete
     ? t("complete")
     : t("progress", { done: checklist.startDone, total: checklist.startTotal })
 
   function toggleCollapsed() {
+    if (dismissedButIncomplete) {
+      setReopenedAfterDismiss(previous => !previous)
+      return
+    }
     setCollapsed(previous => {
       writeCollapsedPreference(!previous)
       return !previous
@@ -210,7 +223,7 @@ export function OnboardingChecklistPanel() {
 
   return (
     <div className="fixed inset-x-4 bottom-4 z-40 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-80">
-      {collapsed ? (
+      {isCollapsed ? (
         <button
           type="button"
           onClick={toggleCollapsed}
@@ -247,7 +260,8 @@ export function OnboardingChecklistPanel() {
               size="xs"
               className="text-muted-foreground"
               loading={dismissMutation.isPending}
-              onClick={() => dismissMutation.mutate()}
+              // Déjà masqué (4 étapes pas encore faites) : rien à enregistrer, on revient à la barre.
+              onClick={() => dismissedButIncomplete ? setReopenedAfterDismiss(false) : dismissMutation.mutate()}
             >
               {t("dismiss")}
             </Button>

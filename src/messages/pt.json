@@ -972,40 +972,6 @@
       "empty": "Nenhuma notificação"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Nova funcionalidade disponível!",
-    "greeting": "Olá,",
-    "body": "Crie agora seu período fiscal para garantir o bom acompanhamento dos seus dados financeiros. Consulte nosso guia para te ajudar na configuração:",
-    "guideLinkLabel": "Ver o manual de uso",
-    "guideUrl": "",
-    "supportHint": "Em caso de dificuldade, nossa equipe está à disposição através da mensagem de suporte, acessível na aba Comunicação → Suporte.",
-    "thanks": "Obrigado,",
-    "teamSignature": "A equipe de suporte",
-    "helpCta": "Precisa de ajuda?",
-    "cta": "Configurar agora",
-    "later": "Mais tarde",
-    "viewFullFaq": "Veja o FAQ completo",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "O que é um exercício fiscal?",
-          "answer": "Um período financeiro (geralmente um ano) que agrupa suas receitas, despesas e transações bancárias para fins contábeis."
-        },
-        {
-          "question": "Como crio meu primeiro exercício fiscal?",
-          "answer": "Escolha as suas próprias datas de início e fim. Essa escolha é permanente e define o calendário fiscal da sua associação para todos os anos futuros."
-        },
-        {
-          "question": "O que acontece quando encerro um exercício fiscal?",
-          "answer": "Os registros existentes (receitas, despesas e transações bancárias) cujas datas estejam dentro desse exercício fiscal, mas que ainda não estejam vinculados a um exercício fiscal, são automaticamente vinculados a ele."
-        },
-        {
-          "question": "O que acontece quando excluo um exercício fiscal?",
-          "answer": "Excluir um exercício fiscal não exclui os registros vinculados a ele. Esses registros simplesmente voltam a ficar “Não atribuídos”, como estavam antes da criação do exercício fiscal."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Próximo",
     "previous": "Anterior",
