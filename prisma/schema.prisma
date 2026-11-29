@@ -680,9 +680,12 @@ model Association {
   // "cancelled N days ago" window; cleared as soon as the association leaves CANCELLED.
   subscriptionCancelledAt               DateTime?
   // Set when a Président or Admin clicks "Masquer" on the dashboard onboarding checklist —
-  // hides it for the whole association, not just that user. The checklist also hides on its
-  // own once every step is done, without touching this field (see src/lib/onboarding-checklist.ts).
+  // hides it for the whole association, not just that user (see src/lib/onboarding-checklist.ts).
   onboardingChecklistDismissedAt        DateTime?
+  // Panneau « Premiers pas » : l'association a confirmé explicitement garder l'identité
+  // visuelle par défaut (sans logo ni couleur). Coche l'étape « Personnaliser votre identité
+  // visuelle » au même titre qu'un logo ou une couleur enregistrés.
+  onboardingBrandingDefaultsConfirmedAt DateTime?
   suspendedAt                           DateTime?
   cancelAtPeriodEnd                     Boolean             @default(false)
   currentPeriodEndsAt                   DateTime?
