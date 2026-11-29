@@ -972,40 +972,6 @@
       "empty": "Brez obvestila"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Na voljo je nova funkcija!",
-    "greeting": "Pozdravljeni,",
-    "body": "Ustvarite svoje davčno obdobje zdaj, da zagotovite pravilno spremljanje vaših finančnih podatkov. Oglejte si naš vodič, ki vam bo pomagal nastaviti:",
-    "guideLinkLabel": "Oglejte si navodila za uporabo",
-    "guideUrl": "",
-    "supportHint": "V primeru težav vam je naša ekipa na voljo prek podpornih sporočil, dostopnih v zavihku Komunikacija → Podpora.",
-    "thanks": "Hvala,",
-    "teamSignature": "Podporna ekipa",
-    "helpCta": "Potrebujete pomoč?",
-    "cta": "Konfiguriraj zdaj",
-    "later": "Kasneje",
-    "viewFullFaq": "Oglejte si celotno pogosta vprašanja",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Kaj je fiskalno leto?",
-          "answer": "Finančno obdobje (običajno eno leto), ki združuje vaše prihodke, stroške in bančne transakcije za računovodske namene."
-        },
-        {
-          "question": "Kako naj ustvarim svoje prvo fiskalno leto?",
-          "answer": "Izberite svoje začetne in končne datume. Ta odločitev je trajna in določa davčni koledar vašega združenja za vsa naslednja leta."
-        },
-        {
-          "question": "Kaj se zgodi, ko zaključim poslovno leto?",
-          "answer": "Obstoječi zapisi (prihodki, odhodki in bančne transakcije), ki so datirani v to fiskalno leto, a še niso povezani z njim, so samodejno povezani z njim."
-        },
-        {
-          "question": "Kaj se zgodi, ko izbrišem fiskalno leto?",
-          "answer": "Brisanje fiskalnega leta ne izbriše zapisov, ki so nanj pripeti. Ti zapisi se preprosto vrnejo na \"Nedodeljeno\", kot so bili pred ustvarjanjem fiskalnega leta."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Naslednji",
     "previous": "Prejšnje",

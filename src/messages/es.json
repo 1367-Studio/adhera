@@ -972,40 +972,6 @@
       "empty": "Ninguna notificación"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "¡Nueva función disponible!",
-    "greeting": "Hola,",
-    "body": "Cree ahora su período fiscal para garantizar un correcto seguimiento de sus datos financieros. Consulte nuestra guía para ayudarle en la configuración:",
-    "guideLinkLabel": "Ver el manual de uso",
-    "guideUrl": "",
-    "supportHint": "Si tiene alguna dificultad, nuestro equipo está a su disposición a través de la mensajería de soporte, accesible desde la pestaña Communication → Support.",
-    "thanks": "Gracias,",
-    "teamSignature": "El equipo de soporte",
-    "helpCta": "¿Necesita ayuda?",
-    "cta": "Configurar ahora",
-    "later": "Más tarde",
-    "viewFullFaq": "TODO",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "¿Qué es un ejercicio fiscal?",
-          "answer": "Un período financiero (generalmente un año) que agrupa sus ingresos, gastos y transacciones bancarias con fines contables."
-        },
-        {
-          "question": "¿Cómo creo mi primer ejercicio fiscal?",
-          "answer": "Elija sus propias fechas de inicio y fin. Esta elección es permanente y define el calendario fiscal de su asociación para todos los años futuros."
-        },
-        {
-          "question": "¿Qué ocurre cuando cierro un ejercicio fiscal?",
-          "answer": "Los registros existentes (ingresos, gastos y transacciones bancarias) cuyas fechas se encuentren dentro de este ejercicio fiscal, pero que aún no estén vinculados a un ejercicio fiscal, se vinculan automáticamente a él."
-        },
-        {
-          "question": "¿Qué ocurre cuando elimino un ejercicio fiscal?",
-          "answer": "Eliminar un ejercicio fiscal no elimina los registros vinculados a él. Estos registros simplemente vuelven a estar “Sin asignar”, como lo estaban antes de la creación del ejercicio fiscal."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Siguiente",
     "previous": "Anterior",

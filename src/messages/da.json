@@ -972,40 +972,6 @@
       "empty": "Ingen meddelelse"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Ny funktion tilgængelig!",
-    "greeting": "Hej,",
-    "body": "Opret din skatteperiode nu for at sikre, at dine finansielle data bliver korrekt registreret. Se vores guide for at hjælpe dig med at sætte det op:",
-    "guideLinkLabel": "Se brugsanvisningen",
-    "guideUrl": "",
-    "supportHint": "I tilfælde af problemer står vores team til rådighed via supportbeskeder, der er tilgængelige fra fanen Kommunikation → Support.",
-    "thanks": "Tak",
-    "teamSignature": "Supportteamet",
-    "helpCta": "Brug for hjælp?",
-    "cta": "Konfigurér nu",
-    "later": "Senere",
-    "viewFullFaq": "Se hele FAQ'en",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Hvad er et regnskabsår?",
-          "answer": "En finansiel periode (normalt et år), der samler dine indtægter, udgifter og banktransaktioner til regnskabsformål."
-        },
-        {
-          "question": "Hvordan opretter jeg mit første regnskabsår?",
-          "answer": "Vælg dine egne start- og slutdatoer. Dette valg er permanent og definerer din forenings skattekalender for alle efterfølgende år."
-        },
-        {
-          "question": "Hvad sker der, når jeg lukker et regnskabsår?",
-          "answer": "Eksisterende optegnelser (indtægter, udgifter og banktransaktioner), der er dateret til det regnskabsår, men endnu ikke er knyttet til et regnskabsår, knyttes automatisk til det."
-        },
-        {
-          "question": "Hvad sker der, når jeg sletter et regnskabsår?",
-          "answer": "Sletning af et regnskabsår sletter ikke de tilknyttede poster. Disse poster går blot tilbage til \"Ikke tildelt\", som de var før regnskabsåret blev oprettet."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Næste",
     "previous": "Tidligere",

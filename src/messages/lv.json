@@ -972,40 +972,6 @@
       "empty": "Nav paziņojuma"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Pieejama jauna funkcija!",
-    "greeting": "Sveiki,",
-    "body": "Izveidojiet savu nodokļu periodu jau tagad, lai nodrošinātu, ka jūsu finanšu dati tiek pareizi uzskaitīti. Apskatiet mūsu ceļvedi, kas palīdzēs to iestatīt:",
-    "guideLinkLabel": "Skatiet lietošanas instrukcijas",
-    "guideUrl": "",
-    "supportHint": "Grūtību gadījumā mūsu komanda ir jūsu rīcībā, izmantojot atbalsta ziņojumus, kas pieejami cilnē Communication → Support.",
-    "thanks": "Paldies,",
-    "teamSignature": "Atbalsta komanda",
-    "helpCta": "Nepieciešama palīdzība?",
-    "cta": "Konfigurējiet tagad",
-    "later": "Vēlāk",
-    "viewFullFaq": "Skatīt pilnu biežāk uzdoto jautājumu sadaļu",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Kas ir fiskālais gads?",
-          "answer": "Finanšu periods (parasti viens gads), kas apkopo jūsu ienākumus, izdevumus un bankas darījumus grāmatvedības nolūkos."
-        },
-        {
-          "question": "Kā izveidot savu pirmo finanšu gadu?",
-          "answer": "Izvēlieties savus sākuma un beigu datumus. Šī izvēle ir pastāvīga un nosaka jūsu asociācijas nodokļu kalendāru visiem turpmākajiem gadiem."
-        },
-        {
-          "question": "Kas notiek, kad es noslēdzu finanšu gadu?",
-          "answer": "Esošie ieraksti (ienākumi, izdevumi un bankas darījumi), kas datēti ar attiecīgo fiskālo gadu, bet vēl nav saistīti ar finanšu gadu, automātiski tiek saistīti ar to."
-        },
-        {
-          "question": "Kas notiek, kad es dzēšu fiskālo gadu?",
-          "answer": "Izdzēšot fiskālo gadu, netiek dzēsti dokumenti, kas tam pievienoti. Šie ieraksti vienkārši atgriežas pie \"Nepiešķirts\", kā tas bija pirms fiskālā gada izveides."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Nākamais",
     "previous": "Iepriekšējais",

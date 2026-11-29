@@ -972,40 +972,6 @@
       "empty": "Ingen notis"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Ny funktion tillgänglig!",
-    "greeting": "Hej,",
-    "body": "Skapa din skatteperiod nu för att säkerställa att din ekonomiska data följs korrekt. Kolla in vår guide för att hjälpa dig att ställa in den:",
-    "guideLinkLabel": "Se instruktionerna för användning",
-    "guideUrl": "",
-    "supportHint": "Vid problem står vårt team till ditt förfogande via supportmeddelandena som finns tillgängliga från fliken Kommunikation → Support.",
-    "thanks": "Tack,",
-    "teamSignature": "Supportteamet",
-    "helpCta": "Behöver du hjälp?",
-    "cta": "Konfigurera nu",
-    "later": "Senare",
-    "viewFullFaq": "Se hela FAQ:n",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Vad är ett räkenskapsår?",
-          "answer": "En finansiell period (vanligtvis ett år) som samlar dina inkomster, utgifter och banktransaktioner för bokföringsändamål."
-        },
-        {
-          "question": "Hur skapar jag mitt första räkenskapsår?",
-          "answer": "Välj dina egna start- och slutdatum. Detta val är permanent och definierar din förenings skattekalender för alla kommande år."
-        },
-        {
-          "question": "Vad händer när jag avslutar ett räkenskapsår?",
-          "answer": "Befintliga handlingar (inkomst, utgifter och banktransaktioner) som är daterade till det räkenskapsåret men ännu inte kopplade till ett räkenskapsår kopplas automatiskt till det."
-        },
-        {
-          "question": "Vad händer när jag raderar ett räkenskapsår?",
-          "answer": "Att radera ett räkenskapsår raderar inte de poster som är kopplade till det. Dessa poster återgår helt enkelt till \"Otilldelade\", som de var innan räkenskapsåret skapades."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Nästa",
     "previous": "Tidigare",

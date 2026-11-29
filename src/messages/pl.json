@@ -972,40 +972,6 @@
       "empty": "Brak powiadomienia"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Nowa funkcja dostępna!",
-    "greeting": "Cześć,",
-    "body": "Utwórz swój okres podatkowy już teraz, aby mieć pewność, że Twoje dane finansowe są prawidłowo śledzone. Zapoznaj się z naszym przewodnikiem, który pomoże Ci go skonfigurować:",
-    "guideLinkLabel": "Zobacz instrukcje dotyczące użycia",
-    "guideUrl": "",
-    "supportHint": "W przypadku trudności nasz zespół pozostaje do Twojej dyspozycji poprzez komunikaty wsparcia dostępne w zakładce Komunikacja → Wsparcie.",
-    "thanks": "Dziękuję,",
-    "teamSignature": "Zespół wsparcia",
-    "helpCta": "Potrzebujesz pomocy?",
-    "cta": "Konfiguruj teraz",
-    "later": "Później",
-    "viewFullFaq": "Zobacz pełne FAQ",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Czym jest rok fiskalny?",
-          "answer": "Okres finansowy (zwykle jeden rok), który agreguje Twoje dochody, wydatki i transakcje bankowe do celów księgowych."
-        },
-        {
-          "question": "Jak stworzyć swój pierwszy rok fiskalny?",
-          "answer": "Wybierz własne daty rozpoczęcia i zakończenia. Ten wybór jest stały i definiuje kalendarz podatkowy Twojej wspólnoty na wszystkie kolejne lata."
-        },
-        {
-          "question": "Co się dzieje, gdy kończę rok fiskalny?",
-          "answer": "Istniejące rejestry (dochody, wydatki i transakcje bankowe), które są datowane na ten rok fiskalny, ale nie są jeszcze powiązane z rokiem fiskalnym, są automatycznie z nim powiązane."
-        },
-        {
-          "question": "Co się dzieje, gdy usuwam rok fiskalny?",
-          "answer": "Usunięcie roku fiskalnego nie usuwa rekordów do niego przypisanych. Te rekordy po prostu wracają do \"Nieprzypisanych\", tak jak przed utworzeniem roku fiskalnego."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Następny",
     "previous": "Poprzednie",
