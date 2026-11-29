@@ -557,34 +557,50 @@ export function eventReviewRequestEmail(p: {
   }
 }
 
+// Adresse de contact de l'équipe Formwise, donnée aux nouvelles associations dans l'e-mail de
+// bienvenue (lien « par e-mail »).
+export const FORMWISE_CONTACT_EMAIL = "contactformwise@gmail.com"
+
 export function adminWelcomeEmail(p: {
-  firstName:       string
   email:           string
   associationName: string
-  loginUrl:        string
+  // Tableau de bord (bouton « Configurer mon espace ») et même page avec le Centre d'aide
+  // ouvert (?aide=1, voir help-button.tsx) — URLs absolues, construites par /api/register.
+  dashboardUrl:    string
+  helpCenterUrl:   string
   trialDays:       number
   // The standard signup collects no card (see /api/register) — the admin has to know
   // that continuing after the trial is a deliberate step on their side, not automatic.
   hasPaymentMethod: boolean
 }) {
+  const name      = escapeHtml(p.associationName)
+  const paragraph = (html: string) =>
+    `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#3f3f46;">${html}</p>`
+  const link      = (href: string, label: string) =>
+    `<a href="${href}" style="color:${ACCENT};font-weight:600;text-decoration:underline;">${label}</a>`
+
   // trialDays: 0 means the account started on a paid custom-pricing offer instead of the
-  // standard trial (see /api/register's offerToken branch) — no trial sentence to show.
-  const trialSentence = p.trialDays > 0
-    ? `<br>Vous disposez de <strong>${p.trialDays} jours d'essai gratuit</strong> pour découvrir toutes les fonctionnalités.${p.hasPaymentMethod
-        ? ""
-        : ` Aucune carte bancaire ne vous a été demandée : pour continuer ensuite, ajoutez un moyen de paiement depuis <strong>Paramètres → Abonnement</strong> avant la fin de l'essai.`}`
+  // standard trial (see /api/register's offerToken branch) — no trial paragraph to show.
+  const trialParagraph = p.trialDays > 0
+    ? paragraph(p.hasPaymentMethod
+        ? `Vous bénéficiez de <strong>${p.trialDays} jours d'essai gratuit</strong>. Vous pouvez changer de formule à tout moment depuis <strong>Paramètres → Abonnement</strong>.`
+        : `Vous bénéficiez de <strong>${p.trialDays} jours d'essai gratuit</strong>. Si vous souhaitez continuer après l'essai, vous pouvez choisir votre formule et ajouter un moyen de paiement depuis <strong>Paramètres → Abonnement</strong>.`)
     : ""
+
   const content = `
-    <h2 style="margin:0 0 20px;font-size:20px;font-weight:700;">Bienvenue sur ${APP_NAME}, ${p.firstName} !</h2>
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#3f3f46;">
-      Votre association <strong>${p.associationName}</strong> a été créée avec succès.${trialSentence}
-    </p>
-    ${btn("Accéder à mon tableau de bord", p.loginUrl)}
-    <p style="margin:0;font-size:13px;color:#71717a;">Connectez-vous avec <strong>${p.email}</strong>.</p>`
+    <h2 style="margin:0 0 20px;font-size:20px;font-weight:700;">Bienvenue sur ${APP_NAME}, ${name} !</h2>
+    ${paragraph(`Nous sommes ravis de vous accueillir sur ${APP_NAME} !`)}
+    ${paragraph(`Avec ${APP_NAME}, vous pouvez gérer vos membres et leurs cotisations, collecter des dons et organiser vos événements.`)}
+    ${paragraph(`Pour configurer votre espace, consultez la rubrique <strong>« Premiers pas »</strong> dans votre tableau de bord et laissez-vous guider. Vous pourrez y renseigner les informations de votre association, importer vos membres ou créer votre premier formulaire d'adhésion.`)}
+    ${btn("Configurer mon espace", p.dashboardUrl)}
+    ${trialParagraph}
+    ${paragraph(`Retrouvez nos guides pratiques dans le ${link(p.helpCenterUrl, "Centre d'aide")} et découvrez les dernières fonctionnalités dans la rubrique <strong>Nouveautés</strong>.`)}
+    ${paragraph(`Besoin d'aide ? Écrivez-nous ${link(`mailto:${FORMWISE_CONTACT_EMAIL}`, "par e-mail")} ou ouvrez <strong>Support → Nouvelle communication</strong> depuis votre espace ${APP_NAME}.`)}
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#3f3f46;">À bientôt,<br>L'équipe ${APP_NAME}</p>`
   return {
     to:       p.email,
-    subject:  `Bienvenue sur ${APP_NAME} — ${p.associationName}`,
-    html:    layout(APP_NAME, content),
+    subject:  `Bienvenue sur ${APP_NAME}, ${p.associationName} !`,
+    html:     layout(APP_NAME, content),
   }
 }
 

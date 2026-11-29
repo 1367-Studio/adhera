@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import dynamic from "next/dynamic"
+import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { QuestionIcon } from "@phosphor-icons/react/dist/ssr";
 import { useTour } from "@/lib/tour/use-tour"
@@ -24,8 +25,11 @@ export function HelpButton({ className, iconClassName }: Props = {}) {
   const t = useTranslations("help")
   const { start } = useTour()
   const { isMobile, setOpenMobile } = useSidebar()
-  const [open, setOpen] = useState(false)
-  const [hasOpened, setHasOpened] = useState(false)
+  const searchParams = useSearchParams()
+  // ?aide=1 — lien « Centre d'aide » de l'e-mail de bienvenue : le panneau s'ouvre dès l'arrivée.
+  const [openedFromLink] = useState(() => searchParams.get("aide") === "1")
+  const [open, setOpen] = useState(openedFromLink)
+  const [hasOpened, setHasOpened] = useState(openedFromLink)
   // Set when "Visite guidée" is clicked in the panel; consumed once the sheet has finished
   // closing, so driver.js never highlights targets behind a modal backdrop or focus trap.
   const tourRequestedRef = useRef(false)
@@ -46,6 +50,15 @@ export function HelpButton({ className, iconClassName }: Props = {}) {
   // double-invoke from launching twice (the surviving mount reschedules).
   useEffect(() => {
     if (typeof window === "undefined") return
+    // Arrivé par le lien du Centre d'aide : on retire ?aide=1 de l'adresse (un rechargement ne
+    // le rouvre pas) et on ne lance pas la visite guidée par-dessus ce panneau — le drapeau
+    // n'étant pas posé, elle démarrera à la prochaine visite du tableau de bord.
+    if (openedFromLink) {
+      const url = new URL(window.location.href)
+      url.searchParams.delete("aide")
+      window.history.replaceState(window.history.state, "", url.toString())
+      return
+    }
     if (localStorage.getItem(SEEN_KEY)) return
 
     const autoStartTimer = window.setTimeout(() => {

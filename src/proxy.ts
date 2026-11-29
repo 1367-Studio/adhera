@@ -99,7 +99,10 @@ export async function proxy(request: NextRequest) {
   if (isDashboard) {
     if (!isLoggedIn) {
       const loginUrl = new URL(`${BASE_PATH}/login`, request.url)
-      loginUrl.searchParams.set("callbackUrl", pathname)
+      // With the query string, so a deep link like the welcome e-mail's /dashboard?aide=1
+      // (help center opened) still opens it after signing in. Still a relative path:
+      // actions.ts prefixes it with BASE_PATH, so it can never point to another site.
+      loginUrl.searchParams.set("callbackUrl", `${pathname}${request.nextUrl.search}`)
       return NextResponse.redirect(loginUrl)
     }
     // Locked admins (suspended or cancelled) stay logged in, but every dashboard page

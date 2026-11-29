@@ -261,10 +261,13 @@ export async function POST(req: Request) {
       metadata: { source: "ASSOCIATION_SIGNUP_ADMIN" },
     })
 
-    const loginUrl = `${APP_URL}/login`
+    // Tableau de bord, et le même avec le Centre d'aide ouvert (?aide=1). Non connecté, la
+    // personne passe par /login et revient sur la même adresse (callbackUrl, voir proxy.ts).
+    const dashboardUrl  = `${APP_URL}/dashboard`
+    const helpCenterUrl = `${APP_URL}/dashboard?aide=1`
     // Awaited (not fire-and-forget) — see forgot-password/route.ts for why an un-awaited
     // promise here silently never sends on Vercel's serverless runtime.
-    await sendEmail(adminWelcomeEmail({ firstName, email: email.toLowerCase(), associationName, loginUrl, trialDays: offer ? 0 : TRIAL_DAYS, hasPaymentMethod })).catch((error: unknown) => {
+    await sendEmail(adminWelcomeEmail({ email: email.toLowerCase(), associationName, dashboardUrl, helpCenterUrl, trialDays: offer ? 0 : TRIAL_DAYS, hasPaymentMethod })).catch((error: unknown) => {
       reportError(error, { area: "email", action: "register.welcome-email", extra: { associationId: association.id } })
     })
 
