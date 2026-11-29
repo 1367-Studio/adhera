@@ -976,7 +976,7 @@
       "sections": {
         "start": "Démarrer avec Formwise",
         "optional": "Facultatif · Selon vos besoins",
-        "advanced": "Facultatif ++ · Configuration avancée"
+        "advanced": "Facultatif · Configuration avancée"
       },
       "legalReminder": {
         "message": "Pensez à ajouter vos documents légaux (statuts, règlement intérieur…) pour les faire accepter en ligne.",

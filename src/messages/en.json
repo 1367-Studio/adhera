@@ -976,7 +976,7 @@
       "sections": {
         "start": "Get started with Formwise",
         "optional": "Optional · As needed",
-        "advanced": "Optional ++ · Advanced setup"
+        "advanced": "Optional · Advanced setup"
       },
       "legalReminder": {
         "message": "Remember to add your legal documents (statutes, internal rules…) so people can accept them online.",

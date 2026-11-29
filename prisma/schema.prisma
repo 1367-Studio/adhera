@@ -679,8 +679,9 @@ model Association {
   // Customer Portal or an admin's own action. Drives the FORM-132 churn-feedback sweep's
   // "cancelled N days ago" window; cleared as soon as the association leaves CANCELLED.
   subscriptionCancelledAt               DateTime?
-  // Set when a Président or Admin clicks "Masquer" on the dashboard onboarding checklist —
-  // hides it for the whole association, not just that user (see src/lib/onboarding-checklist.ts).
+  // Set when a Président or Admin clicks "Masquer" on the dashboard onboarding checklist, for
+  // the whole association. Until the 4 starting steps are done it only keeps the panel reduced
+  // to its "Premiers pas" bar; once they are, it hides the panel (src/lib/onboarding-checklist.ts).
   onboardingChecklistDismissedAt        DateTime?
   // Panneau « Premiers pas » : l'association a confirmé explicitement garder l'identité
   // visuelle par défaut (sans logo ni couleur). Coche l'étape « Personnaliser votre identité

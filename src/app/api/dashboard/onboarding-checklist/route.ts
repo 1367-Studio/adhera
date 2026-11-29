@@ -17,7 +17,8 @@ const patchSchema = z.object({
   action: z.enum(["dismiss", "confirmBrandingDefaults"]),
 })
 
-// - dismiss : « Masquer » — cache le panneau pour toute l'association.
+// - dismiss : « Masquer », pour toute l'association — réduit le panneau à sa barre « Premiers pas »
+//   tant que les 4 étapes de démarrage ne sont pas faites, puis le fait disparaître.
 // - confirmBrandingDefaults : l'association garde l'identité visuelle par défaut, ce qui coche
 //   l'étape « Personnaliser votre identité visuelle » sans logo ni couleur.
 // La confirmation du type de membre par défaut ne passe pas par ici : le panneau crée le type
