@@ -69,6 +69,10 @@
     {
       "path": "/api/cron/churn-feedback-sweep",
       "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/full-access-trial-sweep",
+      "schedule": "0 * * * *"
     }
   ]
 }
