@@ -16,6 +16,7 @@ import { writeActivityLog } from "@/lib/activity-log"
 import { SUPPORTED_LOCALES } from "@/i18n/locales"
 import { reportError } from "@/lib/monitoring"
 import { planFromTier } from "@/lib/plan-tier"
+import { fullAccessTrialFields } from "@/lib/full-access-trial"
 import type { AssociationPlan } from "@prisma/client"
 
 const schema = z.object({
@@ -207,6 +208,9 @@ export async function POST(req: Request) {
           // replaces the standard trial rather than stacking on top of it.
           subscriptionStatus:  offer ? "ACTIVE" : "TRIAL",
           trialEndsAt,
+          // Essai "tout inclus" : tous les modules et la personnalisation dès l'inscription,
+          // refermés à la fin de l'essai (voir src/lib/full-access-trial.ts).
+          ...(trialEndsAt ? fullAccessTrialFields(trialEndsAt) : {}),
         },
       })
       const user = await tx.user.create({
