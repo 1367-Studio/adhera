@@ -105,11 +105,12 @@ function ParametresViewInner() {
   // bancaires, cotisation par défaut, types de membre, livraison, domaine) — an Accordion keeps
   // them reachable without stacking that many cards in one long scroll. Only the first section
   // opens by default; the others are one click away.
-  // ?section=branding (lien de la checklist d'onboarding du dashboard) ouvre directement la
-  // section visée en plus de "info", au lieu de laisser l'admin la chercher dans l'accordéon.
+  // ?section=… (liens du panneau « Premiers pas » du tableau de bord) ouvre seulement la
+  // section visée, à la place de "info" : elle arrive ainsi en haut de l'écran au lieu d'être
+  // poussée sous la fiche d'identité.
   const [openGeneralSections, setOpenGeneralSections] = useState<string[]>(() => {
     const sectionFromUrl = searchParams.get("section")
-    return sectionFromUrl && sectionFromUrl !== "info" ? ["info", sectionFromUrl] : ["info"]
+    return sectionFromUrl ? [sectionFromUrl] : ["info"]
   })
 
   useEffect(() => {

@@ -45,6 +45,7 @@ import { useTranslations } from "next-intl"
 import { useParams, useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
+import { useLegalDocumentsReminder } from "@/hooks/use-legal-documents-reminder"
 
 type MembershipFormStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED"
 type FieldRequirement     = "HIDDEN" | "OPTIONAL" | "REQUIRED"
@@ -394,6 +395,7 @@ export default function MembershipFormDetailPage() {
     if (payload) saveMutation.mutate(payload)
   }
 
+  const remindLegalDocuments = useLegalDocumentsReminder()
   const publishMutation = useMutation({
     mutationFn: async (action: "publish" | "unpublish" | "archive" | "duplicate") => {
       const res = await fetch(`/api/membership-forms/${id}/publish`, {
@@ -416,7 +418,10 @@ export default function MembershipFormDetailPage() {
       }
       qc.setQueryData(["membership-form", id], result)
       qc.invalidateQueries({ queryKey: ["membership-forms"] })
-      if (action === "publish") setPublishAttempted(false)
+      if (action === "publish") {
+        setPublishAttempted(false)
+        void remindLegalDocuments()
+      }
       toast.success(t("formsView.toasts.statusUpdated"))
     },
     onError: (err) => toast.error(err instanceof Error ? err.message : t("formsView.toasts.statusError")),
