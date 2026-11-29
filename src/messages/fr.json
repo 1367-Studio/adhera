@@ -957,6 +957,38 @@
       "nearLimit": "Limite bientôt atteinte",
       "almostReached": "Limite presque atteinte",
       "limitReached": "Limite atteinte"
+    },
+    "onboardingChecklist": {
+      "title": "Premiers pas",
+      "progress": "{percent} % complété",
+      "percent": "{percent} %",
+      "progressAriaLabel": "Progression des premiers pas",
+      "collapse": "Réduire",
+      "expand": "Afficher les premiers pas",
+      "dismiss": "Masquer",
+      "dismissError": "Impossible de masquer la checklist.",
+      "steps": {
+        "account": {
+          "title": "Créer votre compte",
+          "description": "Votre espace Formwise est prêt."
+        },
+        "branding": {
+          "title": "Personnaliser votre association",
+          "description": "Ajoutez votre logo et votre couleur."
+        },
+        "membershipForm": {
+          "title": "Publier un formulaire d'adhésion",
+          "description": "Permettez à vos membres d'adhérer en ligne."
+        },
+        "importMembres": {
+          "title": "Importer vos membres",
+          "description": "Ajoutez votre liste de membres existante."
+        },
+        "stripeConnect": {
+          "title": "Connecter Stripe",
+          "description": "Recevez les cotisations et les dons en ligne."
+        }
+      }
     }
   },
   "notifications": {
