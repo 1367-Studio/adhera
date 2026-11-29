@@ -957,6 +957,38 @@
       "nearLimit": "Approaching limit",
       "almostReached": "Limit almost reached",
       "limitReached": "Limit reached"
+    },
+    "onboardingChecklist": {
+      "title": "Getting started",
+      "progress": "{percent}% complete",
+      "percent": "{percent}%",
+      "progressAriaLabel": "Getting started progress",
+      "collapse": "Collapse",
+      "expand": "Show getting started",
+      "dismiss": "Hide",
+      "dismissError": "Couldn't hide the checklist.",
+      "steps": {
+        "account": {
+          "title": "Create your account",
+          "description": "Your Formwise workspace is ready."
+        },
+        "branding": {
+          "title": "Customize your association",
+          "description": "Add your logo and color."
+        },
+        "membershipForm": {
+          "title": "Publish a membership form",
+          "description": "Let your members join online."
+        },
+        "importMembres": {
+          "title": "Import your members",
+          "description": "Add your existing member list."
+        },
+        "stripeConnect": {
+          "title": "Connect Stripe",
+          "description": "Receive membership fees and donations online."
+        }
+      }
     }
   },
   "notifications": {

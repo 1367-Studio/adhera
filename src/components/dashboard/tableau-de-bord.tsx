@@ -27,6 +27,7 @@ import { FinancesOverviewCard } from "@/components/dashboard/widgets/finances-ov
 import { ActiviteRecenteCard } from "@/components/dashboard/widgets/activite-recente-card"
 import { LoanedMaterialCard } from "@/components/dashboard/widgets/loaned-material-card"
 import { MesTachesCard } from "@/components/dashboard/widgets/mes-taches-card"
+import { OnboardingChecklistPanel } from "@/components/dashboard/onboarding-checklist"
 import { setDashboardLayout, resetDashboardLayout } from "@/lib/dashboard/actions"
 import {
   defaultDashboardLayout, isDashboardWidgetVisible,
@@ -79,7 +80,12 @@ type DashboardData = {
   mesTaches: {
     openCount:     number
     todayCount:    number
-    todayTasks:    { id: string; titre: string; status: "A_FAIRE" | "EN_COURS" | "TERMINEE" }[]
+    todayTasks:    {
+      id: string; titre: string; status: "A_FAIRE" | "EN_COURS" | "TERMINEE"
+      firstAssignee: { firstName: string; lastName: string } | null
+      otherAssigneesCount: number
+    }[]
+    showsAssociationToday: boolean
     upcomingTasks: { id: string; titre: string; status: "A_FAIRE" | "EN_COURS" | "TERMINEE"; dueDate: string | null }[]
     overdueCount:  number
     overdueTasks:  { id: string; titre: string; status: "A_FAIRE" | "EN_COURS" | "TERMINEE"; dueDate: string }[]
@@ -215,6 +221,7 @@ export function TableauDeBord({ initialLayout }: Props) {
         openCount={data?.mesTaches?.openCount ?? 0}
         todayCount={data?.mesTaches?.todayCount ?? 0}
         todayTasks={data?.mesTaches?.todayTasks ?? []}
+        showsAssociationToday={data?.mesTaches?.showsAssociationToday ?? false}
         upcomingTasks={data?.mesTaches?.upcomingTasks ?? []}
         overdueCount={data?.mesTaches?.overdueCount ?? 0}
         overdueTasks={data?.mesTaches?.overdueTasks ?? []}
@@ -374,6 +381,8 @@ export function TableauDeBord({ initialLayout }: Props) {
           ) : null}
         </DragOverlay>
       </DndContext>
+
+      <OnboardingChecklistPanel />
     </div>
   )
 }
