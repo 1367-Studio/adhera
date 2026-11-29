@@ -101,6 +101,7 @@ export function BankSettings({ canEdit, data, hideTitle }: BankSettingsProps) {
               placeholder="FR76 XXXX XXXX XXXX XXXX XXXX XXX"
               className="font-mono text-xs"
             />
+            <p className="text-xs text-muted-foreground">{t("ibanHint")}</p>
           </div>
           <div className="space-y-1.5">
             <Label className="text-xs">{t("bic")}</Label>
