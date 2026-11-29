@@ -960,33 +960,92 @@
     },
     "onboardingChecklist": {
       "title": "Premiers pas",
-      "progress": "{percent} % complété",
-      "percent": "{percent} %",
+      "progress": "{done} sur {total} étapes terminées",
+      "complete": "Configuration terminée",
+      "compactProgress": "{done}/{total}",
+      "compactComplete": "Terminé",
       "progressAriaLabel": "Progression des premiers pas",
+      "stepDone": "Étape terminée",
+      "stepTodo": "Étape à faire",
       "collapse": "Réduire",
       "expand": "Afficher les premiers pas",
       "dismiss": "Masquer",
-      "dismissError": "Impossible de masquer la checklist.",
+      "dismissError": "Impossible de masquer le panneau.",
+      "confirmError": "Impossible d'enregistrer ce choix. Réessayez.",
+      "defaultMembreTypeName": "Membre",
+      "sections": {
+        "start": "Démarrer avec Formwise",
+        "optional": "Facultatif · Selon vos besoins",
+        "advanced": "Facultatif ++ · Configuration avancée"
+      },
+      "legalReminder": {
+        "message": "Pensez à ajouter vos documents légaux (statuts, règlement intérieur…) pour les faire accepter en ligne.",
+        "action": "Ajouter"
+      },
       "steps": {
-        "account": {
-          "title": "Créer votre compte",
-          "description": "Votre espace Formwise est prêt."
-        },
         "branding": {
-          "title": "Personnaliser votre association",
-          "description": "Ajoutez votre logo et votre couleur."
+          "title": "Personnaliser votre identité visuelle",
+          "description": "Logo et couleur de votre espace, de vos e-mails et de vos documents.",
+          "actions": {
+            "customize": "Personnaliser",
+            "keepDefaults": "Garder les réglages par défaut"
+          }
         },
-        "membershipForm": {
-          "title": "Publier un formulaire d'adhésion",
-          "description": "Permettez à vos membres d'adhérer en ligne."
+        "membreTypes": {
+          "title": "Configurer vos types de membres",
+          "description": "Classez vos membres : actif, bienfaiteur, honoraire…",
+          "actions": {
+            "configure": "Configurer mes types",
+            "useDefault": "Utiliser le type « Membre »"
+          }
         },
-        "importMembres": {
-          "title": "Importer vos membres",
-          "description": "Ajoutez votre liste de membres existante."
+        "adhesions": {
+          "title": "Configurer vos adhésions",
+          "description": "L'une ou l'autre suffit.",
+          "actions": {
+            "defaultCotisation": "Définir une cotisation par défaut",
+            "membershipForm": "Configurer un formulaire d'adhésion"
+          }
         },
-        "stripeConnect": {
-          "title": "Connecter Stripe",
-          "description": "Recevez les cotisations et les dons en ligne."
+        "firstMembres": {
+          "title": "Ajouter vos premiers membres",
+          "actions": {
+            "import": "Importer des membres",
+            "add": "Ajouter un membre"
+          }
+        },
+        "exercice": {
+          "title": "Configurer votre exercice comptable",
+          "description": "À faire avant la première écriture comptable."
+        },
+        "legalDocuments": {
+          "title": "Ajouter vos documents légaux",
+          "description": "Statuts, règlement intérieur… à faire accepter en ligne."
+        },
+        "memberCard": {
+          "title": "Configurer votre carte de membre"
+        },
+        "donationForm": {
+          "title": "Configurer votre premier formulaire de don"
+        },
+        "site": {
+          "title": "Créer le site web de votre association"
+        },
+        "team": {
+          "title": "Inviter votre équipe et gérer les accès"
+        },
+        "customDomain": {
+          "title": "Connecter un domaine personnalisé"
+        },
+        "boutique": {
+          "title": "Créer votre boutique et configurer la livraison",
+          "actions": {
+            "open": "Ouvrir la boutique",
+            "shippingAddress": "Renseigner l'adresse d'expédition"
+          }
+        },
+        "ia": {
+          "title": "Configurer l'IA"
         }
       }
     }

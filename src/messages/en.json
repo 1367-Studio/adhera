@@ -960,33 +960,92 @@
     },
     "onboardingChecklist": {
       "title": "Getting started",
-      "progress": "{percent}% complete",
-      "percent": "{percent}%",
+      "progress": "{done} of {total} steps completed",
+      "complete": "Setup complete",
+      "compactProgress": "{done}/{total}",
+      "compactComplete": "Done",
       "progressAriaLabel": "Getting started progress",
+      "stepDone": "Step completed",
+      "stepTodo": "Step to do",
       "collapse": "Collapse",
       "expand": "Show getting started",
       "dismiss": "Hide",
-      "dismissError": "Couldn't hide the checklist.",
+      "dismissError": "Couldn't hide the panel.",
+      "confirmError": "Couldn't save this choice. Please try again.",
+      "defaultMembreTypeName": "Member",
+      "sections": {
+        "start": "Get started with Formwise",
+        "optional": "Optional · As needed",
+        "advanced": "Optional ++ · Advanced setup"
+      },
+      "legalReminder": {
+        "message": "Remember to add your legal documents (statutes, internal rules…) so people can accept them online.",
+        "action": "Add"
+      },
       "steps": {
-        "account": {
-          "title": "Create your account",
-          "description": "Your Formwise workspace is ready."
-        },
         "branding": {
-          "title": "Customize your association",
-          "description": "Add your logo and color."
+          "title": "Customize your visual identity",
+          "description": "Logo and color for your space, emails and documents.",
+          "actions": {
+            "customize": "Customize",
+            "keepDefaults": "Keep the default settings"
+          }
         },
-        "membershipForm": {
-          "title": "Publish a membership form",
-          "description": "Let your members join online."
+        "membreTypes": {
+          "title": "Set up your member types",
+          "description": "Group your members: active, supporting, honorary…",
+          "actions": {
+            "configure": "Set up my types",
+            "useDefault": "Use the “Member” type"
+          }
         },
-        "importMembres": {
-          "title": "Import your members",
-          "description": "Add your existing member list."
+        "adhesions": {
+          "title": "Set up your memberships",
+          "description": "Either one is enough.",
+          "actions": {
+            "defaultCotisation": "Set a default membership fee",
+            "membershipForm": "Set up a membership form"
+          }
         },
-        "stripeConnect": {
-          "title": "Connect Stripe",
-          "description": "Receive membership fees and donations online."
+        "firstMembres": {
+          "title": "Add your first members",
+          "actions": {
+            "import": "Import members",
+            "add": "Add a member"
+          }
+        },
+        "exercice": {
+          "title": "Set up your financial year",
+          "description": "Do this before your first accounting entry."
+        },
+        "legalDocuments": {
+          "title": "Add your legal documents",
+          "description": "Statutes, internal rules… for people to accept online."
+        },
+        "memberCard": {
+          "title": "Set up your membership card"
+        },
+        "donationForm": {
+          "title": "Set up your first donation form"
+        },
+        "site": {
+          "title": "Create your association's website"
+        },
+        "team": {
+          "title": "Invite your team and manage access"
+        },
+        "customDomain": {
+          "title": "Connect a custom domain"
+        },
+        "boutique": {
+          "title": "Create your shop and set up shipping",
+          "actions": {
+            "open": "Open the shop",
+            "shippingAddress": "Enter the shipping address"
+          }
+        },
+        "ia": {
+          "title": "Set up AI"
         }
       }
     }

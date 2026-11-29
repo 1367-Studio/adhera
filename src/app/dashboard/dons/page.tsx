@@ -37,6 +37,7 @@ import { StatTile } from "@/components/dashboard/widgets/stat-tile"
 import { formatPeriodLabel } from "@/lib/finance/period-label"
 import { AddManualDonModal } from "@/components/dons/add-manual-don-modal"
 import { DonResponsableModal } from "@/components/dons/don-responsable-modal"
+import { useLegalDocumentsReminder } from "@/hooks/use-legal-documents-reminder"
 
 type DonationForm = DonationFormPlacement & {
   imageUrl:    string | null
@@ -234,6 +235,7 @@ function DonsPageInner() {
     onError: (err) => toast.error(err instanceof Error ? err.message : t("formsView.toasts.createError")),
   })
 
+  const remindLegalDocuments = useLegalDocumentsReminder()
   const publishMutation = useMutation({
     mutationFn: async ({ id, action }: { id: string; action: "publish" | "unpublish" | "archive" | "duplicate" }) => {
       const res = await fetch(`/api/donation-forms/${id}/publish`, {
@@ -252,6 +254,7 @@ function DonsPageInner() {
         qc.invalidateQueries({ queryKey: ["site-preview-data"] })
       }
       toast.success(variables.action === "duplicate" ? t("formsView.toasts.duplicated") : t("formsView.toasts.statusUpdated"))
+      if (variables.action === "publish") void remindLegalDocuments()
     },
     onError: (err) => toast.error(err instanceof Error ? err.message : t("formsView.toasts.statusError")),
   })

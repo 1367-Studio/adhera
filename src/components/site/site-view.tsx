@@ -19,6 +19,7 @@ import {
   stripDonationFormPicks,
   usesDonationForms,
 } from "@/lib/dons/site-section-picks"
+import { useLegalDocumentsReminder } from "@/hooks/use-legal-documents-reminder"
 
 type AssocData  = { name: string; slug: string; city: string | null; country: string }
 type PublicEvent = {
@@ -80,6 +81,7 @@ export function SiteView() {
   const { data: donationForms } = useDonationForms({ enabled: canEdit && modules.dons })
 
   const [config, setConfig]     = useState<SiteConfig | null>(null)
+  const remindLegalDocuments = useLegalDocumentsReminder()
   const [published, setPublished] = useState(false)
   const [isDirty, setIsDirty]   = useState(false)
   const [saving, setSaving]     = useState(false)
@@ -177,6 +179,7 @@ export function SiteView() {
       // branding-settings.tsx's logoUrl save, otherwise it stays stale until a hard reload.
       router.refresh()
       toast.success(next ? t("toasts.published") : t("toasts.unpublished"))
+      if (next) void remindLegalDocuments()
     } catch {
       toast.error(t("toasts.error"))
     }
