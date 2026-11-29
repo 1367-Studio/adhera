@@ -972,40 +972,6 @@
       "empty": "Nincs értesítés"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Új funkció elérhető!",
-    "greeting": "Helló,",
-    "body": "Hozza létre az adózási időszakát most, hogy pénzügyi adatai megfelelően nyomon legyenek követve. Tekintse meg útmutatónkat, amely segít beállítani azt:",
-    "guideLinkLabel": "Lásd a használati utasításokat",
-    "guideUrl": "",
-    "supportHint": "Nehézségek esetén csapatunk a Kommunikáció → Támogatás fülön keresztül elérhető támogatási üzenetküldésen keresztül áll rendelkezésére.",
-    "thanks": "Köszönöm,",
-    "teamSignature": "A támogató csapat",
-    "helpCta": "Segítségre van szüksége?",
-    "cta": "Most konfiguráld",
-    "later": "Később",
-    "viewFullFaq": "Tekintse meg a teljes GYIK",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Mi az a pénzügyi év?",
-          "answer": "Egy pénzügyi időszak (általában egy év), amely összesíti a jövedelmedet, kiadásaidat és banki tranzakcióidat számviteli célokra."
-        },
-        {
-          "question": "Hogyan hozzam létre az első pénzügyi évemet?",
-          "answer": "Válassza ki a saját kezdési és befejezési dátumát. Ez a választás végleges, és meghatározza az Ön társaságának adónaptárát az összes következő évre."
-        },
-        {
-          "question": "Mi történik, ha lezárok egy pénzügyi évet?",
-          "answer": "A meglévő nyilvántartások (jövedelem, kiadások és banki tranzakciók), amelyek az adott pénzügyi évben vannak dátumozva, de még nem kapcsolódnak egy pénzügyi évhez, automatikusan kapcsolódnak hozzá."
-        },
-        {
-          "question": "Mi történik, ha törlök egy pénzügyi évet?",
-          "answer": "Egy pénzügyi év törlése nem törli azokat a nyilvántartásokat, amelyek hozzá kapcsolódnak. Ezek a nyilvántartások egyszerűen visszatérnek \"Unassigned\" állapotba, ahogy a pénzügyi év létrehozása előtt voltak."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Következő",
     "previous": "Korábbi",

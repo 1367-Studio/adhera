@@ -972,40 +972,6 @@
       "empty": "Nicio notificare"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Funcție nouă disponibilă!",
-    "greeting": "Bună,",
-    "body": "Creează-ți acum perioada fiscală pentru a te asigura că datele tale financiare sunt monitorizate corect. Consultă ghidul nostru pentru a te ajuta să o configurezi:",
-    "guideLinkLabel": "Vezi instrucțiunile de utilizare",
-    "guideUrl": "",
-    "supportHint": "În caz de dificultate, echipa noastră rămâne la dispoziția dumneavoastră prin mesajele de suport accesibile din fila Comunicare → Suport.",
-    "thanks": "Mulțumesc,",
-    "teamSignature": "Echipa de suport",
-    "helpCta": "Ai nevoie de ajutor?",
-    "cta": "Configurează acum",
-    "later": "Mai târziu",
-    "viewFullFaq": "Vezi secțiunea completă de întrebări frecvente",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Ce este un an fiscal?",
-          "answer": "O perioadă financiară (de obicei un an) care agregă veniturile, cheltuielile și tranzacțiile bancare în scopuri contabile."
-        },
-        {
-          "question": "Cum îmi creez primul an fiscal?",
-          "answer": "Alege-ți propriile date de început și sfârșit. Această alegere este permanentă și definește calendarul fiscal al asociației tale pentru toți anii următori."
-        },
-        {
-          "question": "Ce se întâmplă când închid un an fiscal?",
-          "answer": "Înregistrările existente (venituri, cheltuieli și tranzacții bancare) datate în acel an fiscal, dar care nu sunt încă legate de un an fiscal, sunt automat legate de acesta."
-        },
-        {
-          "question": "Ce se întâmplă când șterg un an fiscal?",
-          "answer": "Ștergerea unui an fiscal nu șterge înregistrările atașate acestuia. Aceste înregistrări revin pur și simplu la \"Neatribuit\", așa cum erau înainte de crearea anului fiscal."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Următorul",
     "previous": "Anterior",

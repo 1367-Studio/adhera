@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation"
 import { auth } from "@/lib/auth/config"
 import { UserProvider, type SessionUser } from "@/lib/user-context"
-import { hasAccess, resolvePermissions } from "@/lib/permissions"
+import { resolvePermissions } from "@/lib/permissions"
 import { AppSidebar } from "@/components/layout/app-sidebar"
 import { Header } from "@/components/layout/header"
 import { PastDueBanner } from "@/components/layout/past-due-banner"
@@ -12,7 +12,6 @@ import { parseModules, deriveModulesForPlan } from "@/lib/modules"
 import { parseMemberCardSettings } from "@/lib/member-card/settings"
 import { resolveDocumentBranding, canUseCustomBranding } from "@/lib/plan-limits"
 import { getPublicSiteUrl } from "@/lib/public-site-url"
-import { FiscalPeriodPopup } from "@/components/layout/fiscal-period-popup"
 import { HelpPopupQueue } from "@/components/layout/help-popup-queue"
 import { DashboardMain } from "@/app/dashboard/dashboard-main"
 import { SubscriptionUpgradeModal } from "@/components/billing/subscription-upgrade-modal"
@@ -40,10 +39,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
     loginAt,
     permissions:      resolvePermissions(u.role, (session.user as { permissions?: unknown }).permissions),
   }
-  // Creating the fiscal period is a Comptabilité change — same people as before for the
-  // legacy roles (ADMIN, PRESIDENT, TRESORIER have Comptabilité at "edit").
-  const canManageFinance = hasAccess(sessionUser.permissions, "comptabilite", "edit")
-
   const assocRow = u.associationId
     ? await prisma.association.findUnique({
         where:  { id: u.associationId },
@@ -94,24 +89,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const pendingPlatformLegal = await pendingPlatformValidations(u.id)
   const showPlatformLegalValidation = pendingPlatformLegal.length > 0
 
-  // Meant to nag once per actual login (not once ever, and not once per page refresh)
-  // until the association has a fiscal period configured. fiscalPeriodPopupSeenAt is
-  // compared against this session's loginAt (stamped once at sign-in, see auth/config.ts's
-  // jwt callback) rather than checked for mere presence: a refresh/new tab keeps the same
-  // loginAt, so a popup already shown this login stays hidden, while an actual relogin
-  // gets a fresh loginAt and shows it again. A session from before loginAt existed (no
-  // relogin yet since this shipped) falls back to the old "ever seen" check so it doesn't
-  // suddenly start reappearing on every refresh until its next real login.
-  const [popupUser, exerciceCount] = canManageFinance && u.associationId
-    ? await Promise.all([
-        prisma.user.findUnique({ where: { id: u.id }, select: { fiscalPeriodPopupSeenAt: true } }),
-        prisma.exerciceComptable.count({ where: { associationId: u.associationId } }),
-      ])
-    : [null, 0]
-
-  const popupSeenThisLogin = !!popupUser?.fiscalPeriodPopupSeenAt
-    && (loginAt === undefined || popupUser.fiscalPeriodPopupSeenAt.getTime() >= loginAt)
-
   // Only relevant for a negotiated PricingOffer still billing 0€ with a staff-set
   // deadline to convert (see subscriptionGracePeriodEndsAt's comment in schema.prisma) —
   // same ADMIN/PRESIDENT gate as the standby screen's canEdit, since other roles have no
@@ -136,13 +113,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
     ? (await getPricingInfo()).plans.essential
     : null
 
-  // Neither informational popup may appear alongside the subscription gate above: both
-  // are plain Dialogs with their own open-delay timers (1.5s / 10s), so without this they
-  // render on top of the gate's "locked" modal a moment after it mounts, burying an
-  // un-skippable billing block under a dismissable "what's new" dialog.
-  const showFiscalPeriodPopup = canManageFinance && modules.finances && exerciceCount === 0
-    && !popupSeenThisLogin && !showSubscriptionUpgradeModal && !showPlatformLegalValidation
-
   return (
     <UserProvider user={sessionUser} modules={modules} branding={branding} memberCardEnabled={memberCardEnabled} canUseCustomBranding={brandingAllowed}>
       <TopLoader />
@@ -151,11 +121,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <SidebarInset>
           <PastDueBanner />
           <Header user={session.user} showSidebar showSidebarTrigger={false} showBreadcrumb={false} showTour associationSlug={u.associationSlug ?? undefined} publicSiteUrl={publicSiteUrl} className="border-b-0 bg-background" />
-          <FiscalPeriodPopup show={showFiscalPeriodPopup} />
-          {/* Never alongside the fiscal-period popup, so the two dialogs don't stack — nor
-              alongside the subscription gate below, which outranks both. Sequences Nouveautés,
-              Notícias and FAQ pop-ups one at a time (see help-popup-queue.tsx). */}
-          <HelpPopupQueue enabled={!showFiscalPeriodPopup && !showSubscriptionUpgradeModal && !showPlatformLegalValidation} />
+          {/* Never alongside the subscription gate below, which outranks it — the help pop-ups
+              are plain Dialogs with their own open-delay timers and would otherwise render on
+              top of that un-skippable billing block. Sequences Nouveautés, Notícias and FAQ
+              pop-ups one at a time (see help-popup-queue.tsx). The fiscal-period popup that
+              used to come first here was replaced by the « Premiers pas » panel's exercice step. */}
+          <HelpPopupQueue enabled={!showSubscriptionUpgradeModal && !showPlatformLegalValidation} />
           {essentialPricing && <SubscriptionUpgradeModal show={showSubscriptionUpgradeModal} essentialPricing={essentialPricing} overdue={gracePeriodOverdue} />}
           {showPlatformLegalValidation && (
             // assocRow?.name falls back to "" rather than requiring assocRow truthy to

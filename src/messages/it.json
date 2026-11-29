@@ -972,40 +972,6 @@
       "empty": "Nessuna notifica"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Nuova funzione disponibile!",
-    "greeting": "Ciao,",
-    "body": "Crea ora il periodo fiscale per assicurarti che i tuoi dati finanziari vengano tracciati correttamente. Dai un'occhiata alla nostra guida per aiutarti a configurarlo:",
-    "guideLinkLabel": "Consulta le istruzioni per l'uso",
-    "guideUrl": "",
-    "supportHint": "In caso di difficoltà, il nostro team resta a tua disposizione tramite la messaggistica di supporto accessibile nella scheda Comunicazione → Supporto.",
-    "thanks": "Grazie,",
-    "teamSignature": "Il team di supporto",
-    "helpCta": "Hai bisogno di aiuto?",
-    "cta": "Configura ora",
-    "later": "Successivamente",
-    "viewFullFaq": "Consulta le FAQ complete",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Cos'è un anno fiscale?",
-          "answer": "Un periodo finanziario (di solito di un anno) che aggrega il tuo reddito, le spese e le transazioni bancarie ai fini contabili."
-        },
-        {
-          "question": "Come posso creare il mio primo anno fiscale?",
-          "answer": "Scegli le tue date di inizio e fine. Questa scelta è permanente e definisce il calendario fiscale della tua associazione per tutti gli anni successivi."
-        },
-        {
-          "question": "Cosa succede quando chiudo un anno fiscale?",
-          "answer": "I documenti esistenti (reddito, spese e transazioni bancarie) datati a quell'anno fiscale ma non ancora collegati a un anno fiscale sono automaticamente collegati ad esso."
-        },
-        {
-          "question": "Cosa succede quando cancello un anno fiscale?",
-          "answer": "Eliminare un anno fiscale non elimina i documenti ad esso allegati. Questi documenti semplicemente tornano a \"Non assegnato\", come erano prima della creazione dell'anno fiscale."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Prossimo",
     "previous": "Precedente",

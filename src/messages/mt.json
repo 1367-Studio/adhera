@@ -972,40 +972,6 @@
       "empty": "L-ebda avviż"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Karatteristika ġdida disponibbli!",
-    "greeting": "Ħello",
-    "body": "Oħloq il-perjodu tat-taxxa tiegħek issa biex tiżgura li d-dejta finanzjarja tiegħek tiġi segwita sew. Iċċekkja l-gwida tagħna biex tgħinek tissettjaha:",
-    "guideLinkLabel": "Ara l-istruzzjonijiet għall-użu",
-    "guideUrl": "",
-    "supportHint": "F'każ ta' diffikultà, it-tim tagħna jibqa' disponibbli permezz tal-messaġġi ta' appoġġ aċċessibbli mill-tab ta' Komunikazzjoni → Appoġġ.",
-    "thanks": "Grazzi",
-    "teamSignature": "It-tim ta' appoġġ",
-    "helpCta": "Trid għajnuna?",
-    "cta": "Ikkonfigura issa",
-    "later": "Aktar tard",
-    "viewFullFaq": "Ara l-FAQ sħiħa",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "X'inhi sena fiskali?",
-          "answer": "Perjodu finanzjarju (normalment sena waħda) li jiġbor id-dħul tiegħek, l-ispejjeż, u t-transazzjonijiet bankarji għal skopijiet ta' kontabilità."
-        },
-        {
-          "question": "Kif noħloq l-ewwel sena finanzjarja tiegħi?",
-          "answer": "Agħżel id-dati tal-bidu u t-tmiem tiegħek stess. Din l-għażla hija permanenti u tiddetermina l-kalendarju tat-taxxa tal-assoċjazzjoni tiegħek għal kull sena sussegwenti."
-        },
-        {
-          "question": "X'jiġri meta nagħlaq sena fiskali?",
-          "answer": "Ir-rekords eżistenti (dħul, spejjeż, u transazzjonijiet bankarji) li huma datati f'dik is-sena finanzjarja iżda għadhom mhux marbuta ma' sena finanzjarja huma awtomatikament marbuta magħha."
-        },
-        {
-          "question": "X'jiġri meta nħassar sena fiskali?",
-          "answer": "It-tneħħija ta' sena finanzjarja ma tħassarx ir-rekords li huma marbuta magħha. Dawn ir-rekords sempliċement jirritornaw għal \"Mhux assenjati,\" kif kienu qabel ma nħoloq is-sena fiskali."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Li jmiss",
     "previous": "Preċedenti",

@@ -972,40 +972,6 @@
       "empty": "Ei ilmoitusta"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Uusi ominaisuus saatavilla!",
-    "greeting": "Hei",
-    "body": "Luo verokausi nyt varmistaaksesi, että taloudelliset tietosi pysyvät oikein. Tutustu oppaaseemme, joka auttaa sinua sen perustamisessa:",
-    "guideLinkLabel": "Katso käyttöohjeet",
-    "guideUrl": "",
-    "supportHint": "Vaikeuksien sattuessa tiimimme on käytettävissäsi tukiviestien kautta, jotka ovat saatavilla Viestintä → tuki -välilehdeltä.",
-    "thanks": "Kiitos",
-    "teamSignature": "Tukitiimi",
-    "helpCta": "Tarvitsetko apua?",
-    "cta": "Määritä nyt",
-    "later": "Myöhemmin",
-    "viewFullFaq": "Katso koko UKK",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Mikä on tilivuosi?",
-          "answer": "Tilinkausi (yleensä yksi vuosi), joka yhdistää tulosi, menot ja pankkitapahtumat kirjanpitoa varten."
-        },
-        {
-          "question": "Miten luon ensimmäisen tilivuoteni?",
-          "answer": "Valitse itse aloitus- ja päättymispäiväsi. Tämä valinta on pysyvä ja määrittää yhdistyksesi verokalenterin kaikille seuraaville vuosille."
-        },
-        {
-          "question": "Mitä tapahtuu, kun suljen tilikauden?",
-          "answer": "Olemassa olevat tiedot (tulot, menot ja pankkitapahtumat), jotka on päivätty kyseiselle tilikaudelle mutta eivät vielä liity tilivuoteen, yhdistetään automaattisesti siihen."
-        },
-        {
-          "question": "Mitä tapahtuu, kun poistan tilikauden?",
-          "answer": "Tilikauden poistaminen ei poista siihen liitettyjä tietueita. Nämä tietueet palautuvat yksinkertaisesti \"Määrittelemättömiksi\", kuten ennen tilikauden luomista."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Seuraavaksi",
     "previous": "Edellinen",

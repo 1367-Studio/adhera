@@ -972,40 +972,6 @@
       "empty": "Geen melding"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Nieuwe functie beschikbaar!",
-    "greeting": "Hallo,",
-    "body": "Maak nu je belastingperiode aan om ervoor te zorgen dat je financiële gegevens correct worden bijgehouden. Bekijk onze gids om je te helpen deze op te zetten:",
-    "guideLinkLabel": "Zie de gebruiksaanwijzingen",
-    "guideUrl": "",
-    "supportHint": "In geval van problemen blijft ons team beschikbaar via de supportberichten die toegankelijk zijn via het tabblad Communicatie → Support.",
-    "thanks": "Dank je,",
-    "teamSignature": "Het ondersteuningsteam",
-    "helpCta": "Hulp nodig?",
-    "cta": "Configureer nu",
-    "later": "Later",
-    "viewFullFaq": "Bekijk de volledige FAQ",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Wat is een fiscaal jaar?",
-          "answer": "Een financiële periode (meestal één jaar) waarin je inkomsten, uitgaven en banktransacties worden samengevoegd voor boekhoudkundige doeleinden."
-        },
-        {
-          "question": "Hoe maak ik mijn eerste boekjaar aan?",
-          "answer": "Kies je eigen start- en einddatum. Deze keuze is permanent en bepaalt de belastingkalender van je vereniging voor alle daaropvolgende jaren."
-        },
-        {
-          "question": "Wat gebeurt er als ik een boekjaar afsluit?",
-          "answer": "Bestaande gegevens (inkomsten, uitgaven en banktransacties) die in dat boekjaar zijn gedateerd maar nog niet aan een boekjaar zijn gekoppeld, worden er automatisch aan gekoppeld."
-        },
-        {
-          "question": "Wat gebeurt er als ik een boekjaar verwijder?",
-          "answer": "Het verwijderen van een boekjaar verwijdert niet de bijbehorende records. Deze records worden simpelweg teruggezet naar \"Niet toegewezen\", zoals ze waren voordat het boekjaar werd aangemaakt."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Volgende",
     "previous": "Eerder",

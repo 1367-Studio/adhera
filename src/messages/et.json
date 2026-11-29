@@ -972,40 +972,6 @@
       "empty": "Ei mingit teavitust"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Uus funktsioon saadaval!",
-    "greeting": "Tere",
-    "body": "Loo oma maksuperiood kohe, et tagada oma finantsandmete korrektne jälgimine. Vaata meie juhendit, mis aitab sul selle seadistada:",
-    "guideLinkLabel": "Vaata kasutusjuhiseid",
-    "guideUrl": "",
-    "supportHint": "Raskuste korral on meie meeskond teie käsutuses, kasutades tugisõnumeid, mis on kättesaadavad vahekaardilt Kommunikatsioon → tugi.",
-    "thanks": "Aitäh,",
-    "teamSignature": "Tugimeeskond",
-    "helpCta": "Vajad abi?",
-    "cta": "Seadista kohe",
-    "later": "Hiljem",
-    "viewFullFaq": "Vaata kogu KKK-d",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Mis on eelarveaasta?",
-          "answer": "Finantsperiood (tavaliselt üks aasta), mis koondab sinu tulu, kulud ja pangatehingud raamatupidamise eesmärgil."
-        },
-        {
-          "question": "Kuidas ma saan luua oma esimese eelarveaasta?",
-          "answer": "Valige ise algus- ja lõppkuupäevad. See valik on püsiv ja määrab teie ühingu maksukalendri kõigile järgnevatele aastatele."
-        },
-        {
-          "question": "Mis juhtub, kui ma sulgen majandusaasta?",
-          "answer": "Olemasolevad dokumendid (tulud, kulutused ja pangatehingud), mis on dateeritud selle majandusaastaga, kuid pole veel seotud majandusaastaga, seotakse automaatselt sellega."
-        },
-        {
-          "question": "Mis juhtub, kui kustutan eelarveaasta?",
-          "answer": "Eelarveaasta kustutamine ei kustuta kirjeid, mis on sellega seotud. Need kirjed lähevad lihtsalt tagasi \"määramata\", nagu need olid enne fiskaalaasta loomist."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Järgmine",
     "previous": "Eelmine",
