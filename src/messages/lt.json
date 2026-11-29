@@ -975,40 +975,6 @@
       "empty": "Jokio pranešimo"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Atsirado nauja funkcija!",
-    "greeting": "Labas",
-    "body": "Sukurkite savo mokesčių laikotarpį dabar, kad užtikrintumėte, jog jūsų finansiniai duomenys būtų tinkamai sekami. Peržiūrėkite mūsų vadovą, kuris padės jums jį nustatyti:",
-    "guideLinkLabel": "Žr. naudojimo instrukcijas",
-    "guideUrl": "",
-    "supportHint": "Jei kyla sunkumų, mūsų komanda lieka jūsų dispozicijoje per palaikymo žinutes, pasiekiamas Komunikacijos → Pagalbos skiltyje.",
-    "thanks": "Ačiū",
-    "teamSignature": "Pagalbos komanda",
-    "helpCta": "Reikia pagalbos?",
-    "cta": "Konfigūruokite dabar",
-    "later": "Vėliau",
-    "viewFullFaq": "Peržiūrėkite visą DUK",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Kas yra finansiniai metai?",
-          "answer": "Finansinis laikotarpis (dažniausiai vieneri metai), kuris apskaita jūsų pajamas, išlaidas ir bankines operacijas apskaitos tikslais."
-        },
-        {
-          "question": "Kaip sukurti savo pirmuosius finansinius metus?",
-          "answer": "Pasirinkite savo pradžios ir pabaigos datas. Šis pasirinkimas yra nuolatinis ir apibrėžia jūsų asociacijos mokesčių kalendorių visiems vėlesniems metams."
-        },
-        {
-          "question": "Kas nutinka, kai užbaigiu finansinius metus?",
-          "answer": "Esami įrašai (pajamos, išlaidos ir banko operacijos), datuoti tais finansiniais metais, bet dar nesusieti su tais finansiniais metais, automatiškai susiejami su jais."
-        },
-        {
-          "question": "Kas nutinka, kai ištrinu finansinius metus?",
-          "answer": "Finansinių metų ištrynimas neištrina prie jų prijungtų įrašų. Šie įrašai tiesiog grįžta į \"Nepriskirtus\", kaip buvo prieš finansinių metų sukūrimą."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Kitas",
     "previous": "Ankstesnė",

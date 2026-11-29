@@ -247,7 +247,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         // Only ever set here, in the branch that only runs on an actual sign-in — every
         // other request re-enters the `else` branch below and leaves this untouched, so it
         // stays stable across refreshes/token rotation for the lifetime of one login.
-        // Lets "show once per login" features (e.g. FiscalPeriodPopup) tell a genuine
+        // Lets "show once per login" features (e.g. the FAQ and release-notes pop-ups) tell a genuine
         // relogin apart from the user just reloading the page.
         token.loginAt = Date.now()
         token.subscriptionStatus = token.associationId

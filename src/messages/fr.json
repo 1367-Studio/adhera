@@ -976,7 +976,7 @@
       "sections": {
         "start": "Démarrer avec Formwise",
         "optional": "Facultatif · Selon vos besoins",
-        "advanced": "Facultatif ++ · Configuration avancée"
+        "advanced": "Facultatif · Configuration avancée"
       },
       "legalReminder": {
         "message": "Pensez à ajouter vos documents légaux (statuts, règlement intérieur…) pour les faire accepter en ligne.",
@@ -1061,40 +1061,6 @@
       "markAllRead": "Tout lire",
       "markAllReadTooltip": "Marque comme lues les notifications affichées ici",
       "empty": "Aucune notification"
-    }
-  },
-  "fiscalPeriodPopup": {
-    "title": "Nouvelle fonctionnalité disponible !",
-    "greeting": "Bonjour,",
-    "body": "Créez dès maintenant votre période fiscale afin d'assurer le bon suivi de vos données financières. Consultez notre guide pour vous accompagner dans sa configuration :",
-    "guideLinkLabel": "Voir le mode d'emploi",
-    "guideUrl": "",
-    "supportHint": "En cas de difficulté, notre équipe reste à votre disposition via la messagerie de support accessible depuis l'onglet Communication → Support.",
-    "thanks": "Merci,",
-    "teamSignature": "L'équipe support",
-    "helpCta": "Besoin d'aide ?",
-    "cta": "Configurer maintenant",
-    "later": "Plus tard",
-    "viewFullFaq": "Consulter la FAQ complète",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Qu'est-ce qu'un exercice fiscal ?",
-          "answer": "Une période financière (généralement un an) qui regroupe vos recettes, dépenses et transactions bancaires à des fins comptables."
-        },
-        {
-          "question": "Comment créer mon premier exercice fiscal ?",
-          "answer": "Choisissez vos propres dates de début et de fin. Ce choix est permanent et définit le calendrier fiscal de votre association pour toutes les années suivantes."
-        },
-        {
-          "question": "Que se passe-t-il lorsque je clôture un exercice fiscal ?",
-          "answer": "Les enregistrements existants (recettes, dépenses et transactions bancaires) dont les dates se situent dans cet exercice fiscal mais qui ne sont pas encore rattachés à un exercice fiscal y sont automatiquement rattachés."
-        },
-        {
-          "question": "Que se passe-t-il lorsque je supprime un exercice fiscal ?",
-          "answer": "La suppression d'un exercice fiscal ne supprime pas les enregistrements qui y sont rattachés. Ces enregistrements redeviennent simplement « Non attribués », comme ils l'étaient avant la création de l'exercice fiscal."
-        }
-      ]
     }
   },
   "tour": {

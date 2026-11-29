@@ -975,40 +975,6 @@
       "empty": "Nema obavijesti"
     }
   },
-  "fiscalPeriodPopup": {
-    "title": "Dostupna je nova značajka!",
-    "greeting": "Bok,",
-    "body": "Kreirajte svoj porezni period sada kako biste osigurali da su vaši financijski podaci pravilno praćeni. Pogledajte naš vodič koji će vam pomoći da ga postavite:",
-    "guideLinkLabel": "Pogledajte upute za upotrebu",
-    "guideUrl": "",
-    "supportHint": "U slučaju poteškoća, naš tim vam je na raspolaganju putem poruka za podršku dostupnih na kartici Komunikacija → Podrška.",
-    "thanks": "Hvala,",
-    "teamSignature": "Tim za podršku",
-    "helpCta": "Trebaš pomoć?",
-    "cta": "Konfigurirajte sada",
-    "later": "Kasnije",
-    "viewFullFaq": "Pogledajte cijeli FAQ",
-    "faqPreview": {
-      "items": [
-        {
-          "question": "Što je fiskalna godina?",
-          "answer": "Financijsko razdoblje (obično godinu dana) koje objedinjuje vaše prihode, rashode i bankovne transakcije u računovodstvene svrhe."
-        },
-        {
-          "question": "Kako da napravim svoju prvu fiskalnu godinu?",
-          "answer": "Odaberite vlastite datume početka i završetka. Ovaj izbor je trajan i definira porezni kalendar vaše udruge za sve sljedeće godine."
-        },
-        {
-          "question": "Što se događa kad zatvorim fiskalnu godinu?",
-          "answer": "Postojeći zapisi (prihodi, rashodi i bankovne transakcije) koji su datirani u toj fiskalnoj godini, ali još nisu povezani s fiskalnom godinom, automatski su povezani s njom."
-        },
-        {
-          "question": "Što se događa kada izbrišem fiskalnu godinu?",
-          "answer": "Brisanje fiskalne godine ne briše zapise koji su joj priloženi. Ti se zapisi jednostavno vraćaju na \"Nedodijeljene\", kao što su bili prije nego što je fiskalna godina stvorena."
-        }
-      ]
-    }
-  },
   "tour": {
     "next": "Sljedeće",
     "previous": "Prethodno",

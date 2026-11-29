@@ -35,9 +35,10 @@ export async function computeOnboardingChecklist(associationId: string): Promise
   })
   if (!association) return null
 
+  // « Masquer » ne retire le panneau qu'une fois les 4 étapes de démarrage terminées ; avant,
+  // il reste réduit à sa barre « Premiers pas » (voir onboarding-checklist.tsx). Les étapes
+  // sont donc toujours calculées, masqué ou non.
   const dismissed = association.onboardingChecklistDismissedAt != null
-  // Masqué : inutile de compter quoi que ce soit.
-  if (dismissed) return { dismissed, sections: [], startDone: 0, startTotal: 0 }
 
   const modules = await fetchModules(associationId)
 
